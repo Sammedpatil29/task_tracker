@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, OnDestroy, Output, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, EventEmitter, OnInit, AfterViewInit, OnDestroy, Output, ViewChild, ElementRef, NgZone, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -36,9 +36,13 @@ export interface OnboardingSlide {
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
-export class LoginComponent implements OnInit, OnDestroy {
+export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChild('loginSwiper') loginSwiper?: ElementRef<any>;
   @Output() isLoggedIn: EventEmitter<boolean> = new EventEmitter<boolean>();
   mode: 'login' | 'signup' | 'forgot' = 'login';
+  activeSlideIndex = 0;
+  private swiperInitialized = false;
+  private swiperInitTimer: any = null;
 
   onboardingSlides: OnboardingSlide[] = [
     {
@@ -157,7 +161,8 @@ export class LoginComponent implements OnInit, OnDestroy {
     private router: Router,
     private taskTrackerService: TaskTrackerService,
     private modalService: ModalService,
-    private themeService: ThemeService
+    private themeService: ThemeService,
+    private ngZone: NgZone
   ) {}
 
   ngOnInit() {
@@ -169,7 +174,53 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.userEmoji = this.emojisSignup[Math.floor(Math.random() * this.emojisSignup.length)];
   }
 
+  ngAfterViewInit() {
+    this.swiperInitTimer = setTimeout(() => {
+      const el = this.loginSwiper?.nativeElement;
+      if (!el || this.swiperInitialized) return;
+      Object.assign(el, {
+        slidesPerView: 1,
+        loop: true,
+        speed: 450,
+        autoplay: { delay: 3800, disableOnInteraction: false },
+        pagination: false
+      });
+      el.addEventListener('swiperslidechange', this.onSwiperSlideChange);
+      if (typeof el.initialize === 'function') {
+        el.initialize();
+      }
+      this.swiperInitialized = true;
+      this.activeSlideIndex = el.swiper?.realIndex ?? 0;
+    }, 0);
+  }
+
+  private onSwiperSlideChange = (event: any) => {
+    const swiper = event?.detail?.[0] ?? this.loginSwiper?.nativeElement?.swiper;
+    const realIndex = swiper?.realIndex;
+    if (typeof realIndex === 'number' && this.onboardingSlides.length > 0) {
+      this.ngZone.run(() => {
+        this.activeSlideIndex = ((realIndex % this.onboardingSlides.length) + this.onboardingSlides.length) % this.onboardingSlides.length;
+      });
+    }
+  };
+
+  goToSlide(index: number) {
+    const swiper = this.loginSwiper?.nativeElement?.swiper;
+    if (!swiper) return;
+    if (swiper.params?.loop) {
+      swiper.slideToLoop(index);
+    } else {
+      swiper.slideTo(index);
+    }
+    this.activeSlideIndex = index;
+  }
+
   ngOnDestroy() {
+    if (this.swiperInitTimer) clearTimeout(this.swiperInitTimer);
+    const el = this.loginSwiper?.nativeElement;
+    if (el) {
+      el.removeEventListener('swiperslidechange', this.onSwiperSlideChange);
+    }
     if (this.cooldownTimer) clearInterval(this.cooldownTimer);
     if (this.forgotCooldownTimer) clearInterval(this.forgotCooldownTimer);
   }

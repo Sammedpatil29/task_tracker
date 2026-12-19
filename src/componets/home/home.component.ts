@@ -22,6 +22,7 @@ export class HomeComponent implements OnInit {
   dates: string[] = [];
   isLoggedIn: boolean = false;
   isDataUpdating: boolean = false;
+  pendingCells = new Set<string>();
   isLoading: boolean = true;
   userName = '';
   year = new Date().getFullYear();
@@ -86,7 +87,16 @@ export class HomeComponent implements OnInit {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
+  isCellLoading(taskId: any, date: string): boolean {
+    return this.pendingCells.has(this.tracker.key(taskId, date));
+  }
+
   toggle(task: any, date: string) {
+    const cellKey = this.tracker.key(task.id, date);
+    if (this.pendingCells.has(cellKey)) {
+      return;
+    }
+
     const currentlyCompleted = this.tracker.isCompleted(task.id, date);
     const completed = !currentlyCompleted;
 
@@ -96,16 +106,19 @@ export class HomeComponent implements OnInit {
       completed: completed
     };
 
+    this.pendingCells.add(cellKey);
     this.isDataUpdating = true;
     this.tracker.completions(data).subscribe({
       next: (res: any) => {
         this.tracker.toggle(task.id, date);
         this.setViewMode(this.viewMode);
-        this.isDataUpdating = false;
+        this.pendingCells.delete(cellKey);
+        this.isDataUpdating = this.pendingCells.size > 0;
       },
       error: (err) => {
         console.error('Error updating completion:', err);
-        this.isDataUpdating = false;
+        this.pendingCells.delete(cellKey);
+        this.isDataUpdating = this.pendingCells.size > 0;
         this.modalService.alert('Completion Error', err?.error?.error || 'Failed to update habit completion status.');
       }
     });

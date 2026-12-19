@@ -118,6 +118,10 @@
     padding: 16px 14px;
   }
 
+  .meter-val {
+    display: none;
+  }
+
   .meter-stat-pills {
     width: 100%;
     flex-wrap: nowrap;

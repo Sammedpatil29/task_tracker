@@ -196,8 +196,8 @@
                   <span>Saving...</span>
                 </div>
               }
-              <button class="btn-secondary-action" (click)="exportCSV()">
-                <span class="btn-icon-label"><ion-icon name="download-outline"></ion-icon> Export CSV</span>
+              <button class="btn-secondary-action btn-export-csv" (click)="exportCSV()" title="Export CSV" aria-label="Export CSV">
+                <span class="btn-icon-label"><ion-icon name="download-outline"></ion-icon></span>
               </button>
             </div>
           </div>
@@ -209,7 +209,7 @@
             <table class="tracker-table">
               <thead>
                 <tr>
-                  <th class="sticky-col task-col"><span class="label-with-icon"><ion-icon name="pin-outline"></ion-icon> Habit / Target / Status</span></th>
+                  <th class="sticky-col task-col"><span class="label-with-icon"><ion-icon name="pin-outline"></ion-icon> Habit<span class="mobile-hide-col-meta"> / Target / Status</span></span></th>
                   <th *ngFor="let d of dates"
                       [class.today-col]="d === todayStr"
                       class="date-col">
@@ -225,31 +225,37 @@
                   
                   <!-- Combined Task Column: Delete + Toggle + Name + Target -->
                   <td class="sticky-col task-col task-name-cell">
-                    <button class="btn-delete-habit" (click)="deleteTask(task)" title="Delete Habit">
-                      <ion-icon name="trash-outline"></ion-icon>
-                    </button>
+                    <div class="task-name-inner">
+                      <button class="btn-delete-habit" (click)="deleteTask(task)" title="Delete Habit">
+                        <ion-icon name="trash-outline"></ion-icon>
+                      </button>
 
-                    <label class="switch" [title]="task.enabled ? 'Disable habit' : 'Enable habit'">
-                      <input type="checkbox" [checked]="task.enabled" (change)="toggleTaskEnabled(task)">
-                      <span class="slider"></span>
-                    </label>
+                      <label class="switch" [title]="task.enabled ? 'Disable habit' : 'Enable habit'">
+                        <input type="checkbox" [checked]="task.enabled" (change)="toggleTaskEnabled(task)">
+                        <span class="slider"></span>
+                      </label>
 
-                    <span class="task-title" [title]="task.name">{{ task.name | titlecase }}</span>
+                      <span class="task-title" [title]="task.name">{{ task.name | titlecase }}</span>
 
-                    <span class="frequency-pill" title="Weekly target">{{ task.weeklyTarget }}x/wk</span>
+                      <span class="frequency-pill" title="Weekly target">{{ task.weeklyTarget }}x/wk</span>
+                    </div>
                   </td>
 
                   <!-- Daily Checkboxes -->
                   <td *ngFor="let d of dates"
                       [class.today-col]="d === todayStr"
                       class="date-col">
-                    <input
-                      class="checkbox-custom"
-                      type="checkbox"
-                      [disabled]="!task.enabled"
-                      [checked]="tracker.isCompleted(task.id, d)"
-                      (change)="toggle(task, d)"
-                    />
+                    @if (isCellLoading(task.id, d)) {
+                      <span class="checkbox-loader" role="status" aria-label="Updating habit"></span>
+                    } @else {
+                      <input
+                        class="checkbox-custom"
+                        type="checkbox"
+                        [disabled]="!task.enabled"
+                        [checked]="tracker.isCompleted(task.id, d)"
+                        (change)="toggle(task, d)"
+                      />
+                    }
                   </td>
                 </tr>
               </tbody>

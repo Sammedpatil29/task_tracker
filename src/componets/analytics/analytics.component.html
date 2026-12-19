@@ -10,7 +10,7 @@
         [class.active]="activeTab === 'discipline'"
         (click)="setActiveTab('discipline')"
         title="Discipline & Habits">
-        <span class="tab-icon">📈</span>
+        <span class="tab-icon"><ion-icon name="trending-up-outline"></ion-icon></span>
         <span class="tab-label">Discipline & Habits</span>
       </button>
       <button
@@ -19,7 +19,7 @@
         [class.active]="activeTab === 'productivity'"
         (click)="setActiveTab('productivity')"
         title="Productivity & Time">
-        <span class="tab-icon">⏱️</span>
+        <span class="tab-icon"><ion-icon name="timer-outline"></ion-icon></span>
         <span class="tab-label">Productivity & Time</span>
       </button>
       <button
@@ -28,7 +28,7 @@
         [class.active]="activeTab === 'diet'"
         (click)="setActiveTab('diet')"
         title="Diet & Nutrition">
-        <span class="tab-icon">🥗</span>
+        <span class="tab-icon"><ion-icon name="nutrition-outline"></ion-icon></span>
         <span class="tab-label">Diet & Nutrition</span>
       </button>
     </div>
@@ -63,8 +63,7 @@
         </button>
       </div>
       <a routerLink="/home" class="btn-diet-link">
-        <span class="link-lbl-full">Open Habits Tracker ➔</span>
-        <span class="link-lbl-short">Habits ➔</span>
+        <span class="link-lbl-short inline-icon-gap">Habits <ion-icon name="arrow-forward-outline"></ion-icon></span>
       </a>
     </div>
 
@@ -84,10 +83,6 @@
           <span class="range-lbl-short">30D</span>
         </button>
       </div>
-      <a routerLink="/productivity" class="btn-diet-link">
-        <span class="link-lbl-full">Open Productivity ➔</span>
-        <span class="link-lbl-short">Time ➔</span>
-      </a>
     </div>
 
     <!-- When in Diet Tab -->
@@ -106,10 +101,6 @@
           <span class="range-lbl-short">30D</span>
         </button>
       </div>
-      <a routerLink="/diet" class="btn-diet-link">
-        <span class="link-lbl-full">Open Diet Tracker ➔</span>
-        <span class="link-lbl-short">Diet ➔</span>
-      </a>
     </div>
   </div>
 
@@ -125,41 +116,40 @@
       <!-- Discipline Score -->
       <div class="kpi-card card-glow-emerald">
         <div class="kpi-icon-wrap bg-emerald">
-          <span class="kpi-icon">⚡</span>
+          <ion-icon name="flash-outline" class="kpi-icon"></ion-icon>
         </div>
         <div class="kpi-body">
           <span class="kpi-label">Discipline Score</span>
           <div class="kpi-val-row">
             <span class="kpi-value">{{ overallScore }}%</span>
-            <span class="kpi-badge" [class.badge-high]="overallScore >= 70" [class.badge-med]="overallScore >= 40 && overallScore < 70" [class.badge-low]="overallScore < 40">
-              {{ overallScore >= 75 ? '🔥 High' : overallScore >= 45 ? '🟢 Steady' : '🌱 Starting' }}
+            <span class="kpi-badge inline-icon-gap" [class.badge-high]="overallScore >= 70" [class.badge-med]="overallScore >= 40 && overallScore < 70" [class.badge-low]="overallScore < 40">
+              <ion-icon [name]="overallScore >= 75 ? 'flame-outline' : overallScore >= 45 ? 'checkmark-circle-outline' : 'leaf-outline'"></ion-icon>
+              <span>{{ overallScore >= 75 ? 'High' : overallScore >= 45 ? 'Steady' : 'Starting' }}</span>
             </span>
           </div>
-          <span class="kpi-subtext">Overall completion velocity</span>
         </div>
       </div>
 
       <!-- Current & Best Streak -->
       <div class="kpi-card card-glow-amber">
         <div class="kpi-icon-wrap bg-amber">
-          <span class="kpi-icon">🔥</span>
+          <ion-icon name="flame-outline" class="kpi-icon"></ion-icon>
         </div>
         <div class="kpi-body">
           <span class="kpi-label">Active Streak</span>
           <div class="kpi-val-row">
             <span class="kpi-value">{{ currentStreak }} <small>days</small></span>
-            <span class="kpi-badge badge-streak" title="Best historical streak">
-              🏆 Best: {{ longestStreak }}d
+            <span class="kpi-badge badge-streak inline-icon-gap" title="Best historical streak">
+              <ion-icon name="trophy-outline"></ion-icon> Best: {{ longestStreak }}d
             </span>
           </div>
-          <span class="kpi-subtext">Consecutive days disciplined</span>
         </div>
       </div>
 
       <!-- Total Wins Logged -->
       <div class="kpi-card card-glow-blue">
         <div class="kpi-icon-wrap bg-blue">
-          <span class="kpi-icon">🎯</span>
+          <ion-icon name="locate-outline" class="kpi-icon"></ion-icon>
         </div>
         <div class="kpi-body">
           <span class="kpi-label">Logged Wins</span>
@@ -169,14 +159,13 @@
               {{ timeRange === '7d' ? '7 Days' : timeRange === '30d' ? '30 Days' : 'Lifetime' }}
             </span>
           </div>
-          <span class="kpi-subtext">Completed habit check-ins</span>
         </div>
       </div>
 
       <!-- Target Adherence -->
       <div class="kpi-card card-glow-purple">
         <div class="kpi-icon-wrap bg-purple">
-          <span class="kpi-icon">🏆</span>
+          <ion-icon name="trophy-outline" class="kpi-icon"></ion-icon>
         </div>
         <div class="kpi-body">
           <span class="kpi-label">Target Adherence</span>
@@ -186,7 +175,6 @@
               {{ habitStats.length }} Habits Active
             </span>
           </div>
-          <span class="kpi-subtext">Habits meeting weekly goals</span>
         </div>
       </div>
     </div>
@@ -198,8 +186,7 @@
       <div class="analytics-card chart-card">
         <div class="card-header-row">
           <div>
-            <h3>📈 Daily Completion Velocity</h3>
-            <span class="card-caption">Day-by-day habit completions vs daily capacity</span>
+            <h3 class="title-with-icon"><ion-icon name="trending-up-outline"></ion-icon> Daily Completion Velocity</h3>
           </div>
           <span class="chart-tag">{{ timeRange === '7d' ? 'Weekly Flow' : timeRange === '30d' ? '30-Day Trend' : 'Recent Trend' }}</span>
         </div>
@@ -246,11 +233,18 @@
         
         <!-- Consistency Matrix Heatmap -->
         <div class="analytics-card heatmap-card">
-          <div class="card-header-row">
+          <div class="card-header-row heatmap-card-header">
             <div>
-              <h3>🗓️ Consistency Matrix</h3>
-              <span class="card-caption">4-week discipline density heatmap</span>
+              <h3 class="title-with-icon"><ion-icon name="calendar-outline"></ion-icon> Consistency Matrix</h3>
             </div>
+            <button
+              type="button"
+              class="btn-heatmap-details"
+              (click)="openDetailedHeatmap()"
+              title="Open detailed yearly GitHub-style heatmap">
+              <ion-icon name="expand-outline"></ion-icon>
+              <span>Details</span>
+            </button>
           </div>
 
           <div class="heatmap-grid">
@@ -279,7 +273,7 @@
         <!-- Behavioral Performance Insight -->
         <div class="analytics-card insight-card">
           <div class="insight-header">
-            <span class="insight-icon">💡</span>
+            <ion-icon name="bulb-outline" class="insight-icon icon-amber"></ion-icon>
             <h4>Discipline Rhythm Insight</h4>
           </div>
           <p class="insight-body">
@@ -295,7 +289,7 @@
     <div class="section-container">
       <div class="section-header">
         <div>
-          <h3>🎯 Individual Habit Consistency</h3>
+          <h3 class="title-with-icon"><ion-icon name="locate-outline"></ion-icon> Individual Habit Consistency</h3>
           <p class="section-caption">Pace, completion rates, and active streaks for every discipline track</p>
         </div>
       </div>
@@ -304,7 +298,7 @@
         <div *ngFor="let habit of habitStats" class="habit-stat-card">
           <div class="habit-stat-header">
             <div class="habit-title-box">
-              <span class="habit-emoji-badge">{{ habit.emoji }}</span>
+              <span class="habit-emoji-badge"><ion-icon [name]="habit.emoji"></ion-icon></span>
               <div>
                 <h4 class="habit-name">{{ habit.name }}</h4>
                 <span class="habit-target-tag">Target: {{ habit.weeklyTarget }}x / week</span>
@@ -312,11 +306,12 @@
             </div>
 
             <span
-              class="habit-status-pill"
+              class="habit-status-pill inline-icon-gap"
               [class.status-mastered]="habit.status === 'target_met'"
               [class.status-ontrack]="habit.status === 'on_track'"
               [class.status-behind]="habit.status === 'behind'">
-              {{ habit.status === 'target_met' ? '🎯 Target Mastered' : habit.status === 'on_track' ? '🟢 On Track' : '🟡 Needs Boost' }}
+              <ion-icon [name]="habit.status === 'target_met' ? 'locate-outline' : habit.status === 'on_track' ? 'checkmark-circle-outline' : 'alert-circle-outline'"></ion-icon>
+              <span>{{ habit.status === 'target_met' ? 'Target Mastered' : habit.status === 'on_track' ? 'On Track' : 'Needs Boost' }}</span>
             </span>
           </div>
 
@@ -338,8 +333,8 @@
           </div>
 
           <div class="habit-footer-row">
-            <span class="habit-streak-badge">
-              🔥 {{ habit.streak }} day streak
+            <span class="habit-streak-badge inline-icon-gap">
+              <ion-icon name="flame-outline" class="icon-amber"></ion-icon> {{ habit.streak }} day streak
             </span>
             <span class="habit-weekly-ratio">
               {{ habit.periodCompletions }} wins in selected period
@@ -353,7 +348,7 @@
     <div class="section-container">
       <div class="section-header">
         <div>
-          <h3>🏆 Milestones & Discipline Badges</h3>
+          <h3 class="title-with-icon"><ion-icon name="trophy-outline"></ion-icon> Milestones &amp; Discipline Badges</h3>
           <p class="section-caption">Unlock badges as you build consistency and elevate your daily performance</p>
         </div>
       </div>
@@ -366,7 +361,7 @@
           [class.milestone-locked]="!m.unlocked">
           
           <div class="milestone-badge-icon">
-            <span class="badge-emoji">{{ m.icon }}</span>
+            <ion-icon class="badge-emoji" [name]="m.icon"></ion-icon>
           </div>
 
           <div class="milestone-info">
@@ -376,8 +371,9 @@
             </div>
             <p class="milestone-desc">{{ m.description }}</p>
             <div class="milestone-status-bar">
-              <span class="milestone-status-text" [class.unlocked-text]="m.unlocked">
-                {{ m.progressText }}
+              <span class="milestone-status-text inline-icon-gap" [class.unlocked-text]="m.unlocked">
+                <ion-icon *ngIf="m.unlocked" name="sparkles-outline"></ion-icon>
+                <span>{{ m.progressText }}</span>
               </span>
             </div>
           </div>
@@ -395,8 +391,7 @@
     <div class="analytics-card prod-compare-card" *ngIf="productivityCategories.length > 0">
       <div class="prod-compare-header">
         <div class="prod-compare-title-group">
-          <h3>⏱️ 24-Hour Goal vs Daily Breakdown</h3>
-          <p class="card-subtitle">Parallel view comparing your target budget against logged hours per category</p>
+          <h3 class="title-with-icon"><ion-icon name="timer-outline"></ion-icon> 24-Hour Goal vs Daily Breakdown</h3>
         </div>
         <div class="diet-header-right-actions">
           <!-- <div class="prod-range-pills">
@@ -404,7 +399,7 @@
             <button type="button" class="prod-range-btn" [class.active]="prodRange === '14d'" (click)="setProdRange('14d')">14 Days</button>
             <button type="button" class="prod-range-btn" [class.active]="prodRange === '30d'" (click)="setProdRange('30d')">30 Days</button>
           </div> -->
-          <a routerLink="/productivity" class="btn-diet-link">Open Productivity Tracker ➔</a>
+          <a routerLink="/productivity" class="btn-diet-link inline-icon-gap">Open Tracker <ion-icon name="arrow-forward-outline"></ion-icon></a>
         </div>
       </div>
 
@@ -415,28 +410,28 @@
           <div class="d-metric-val">
             <strong>{{ prodAvgDailyHours }}h</strong> <small>/ {{ totalTargetHours }}h</small>
           </div>
-          <span class="d-metric-sub">
-            🎯 {{ prodCoveragePct }}% 24h budget logged
+          <span class="d-metric-sub inline-icon-gap">
+            <ion-icon name="locate-outline"></ion-icon> {{ prodCoveragePct }}% 24h budget logged
           </span>
         </div>
 
         <div class="diet-metric-box">
-          <span class="d-metric-label">Focus & Deep Work</span>
+          <span class="d-metric-label">Focus &amp; Deep Work</span>
           <div class="d-metric-val">
             <strong>{{ prodFocusDailyHours }}h</strong> <small>/ day avg</small>
           </div>
-          <span class="d-metric-sub">
-            💼 Work & productivity time
+          <span class="d-metric-sub inline-icon-gap">
+            <ion-icon name="briefcase-outline"></ion-icon> Work &amp; productivity time
           </span>
         </div>
 
         <div class="diet-metric-box">
-          <span class="d-metric-label">Sleep & Recovery</span>
+          <span class="d-metric-label">Sleep &amp; Recovery</span>
           <div class="d-metric-val">
             <strong>{{ prodSleepDailyHours }}h</strong> <small>/ day avg</small>
           </div>
-          <span class="d-metric-sub">
-            😴 Rest & recovery rate
+          <span class="d-metric-sub inline-icon-gap">
+            <ion-icon name="bed-outline"></ion-icon> Rest &amp; recovery rate
           </span>
         </div>
 
@@ -445,8 +440,8 @@
           <div class="d-metric-val">
             <strong>{{ prodAdherencePct }}%</strong> <small>balanced</small>
           </div>
-          <span class="d-metric-sub">
-            ⚡ Category goals met
+          <span class="d-metric-sub inline-icon-gap">
+            <ion-icon name="flash-outline"></ion-icon> Category goals met
           </span>
         </div>
       </div>
@@ -457,7 +452,7 @@
         <!-- Fixed Left: Target Goal Candle -->
         <div class="prod-goal-col">
           <div class="prod-col-head">
-            <span class="prod-badge-goal">🎯 Target</span>
+            <span class="prod-badge-goal inline-icon-gap"><ion-icon name="locate-outline"></ion-icon> Target</span>
             <span class="prod-col-sub">{{ totalTargetHours }}h Budget</span>
           </div>
           <div class="prod-bar-track">
@@ -469,7 +464,7 @@
               [style.background-color]="cat.color">
               <div class="prod-seg-tooltip">
                 <strong>Target Allocation</strong>
-                <span>{{ cat.emoji }} {{ cat.name }}: <strong>{{ cat.targetHours }}h</strong></span>
+                <span class="inline-icon-gap"><ion-icon [name]="getCategoryIcon(cat.emoji, cat.name)"></ion-icon> {{ cat.name }}: <strong>{{ cat.targetHours }}h</strong></span>
                 <small>{{ ((cat.targetHours || 0) / (totalTargetHours || 24)) * 100 | number:'1.0-1' }}% of budget</small>
               </div>
             </div>
@@ -500,7 +495,7 @@
                   <div class="prod-slot-empty-bg" [style.background-color]="seg.color + '18'"></div>
                   <div class="prod-slot-fill" [style.height.%]="seg.fillPct" [style.background-color]="seg.color"></div>
 
-                  <div *ngIf="seg.isOverTarget" class="prod-overflow-tag">+{{ seg.overflowHours }}h ⚠️</div>
+                  <div *ngIf="seg.isOverTarget" class="prod-overflow-tag inline-icon-gap">+{{ seg.overflowHours }}h <ion-icon name="warning-outline"></ion-icon></div>
 
                   <div class="prod-slot-label" *ngIf="(seg.targetHours || 0) >= 1.2">
                     <span *ngIf="seg.loggedHours > 0">{{ seg.loggedHours }}h</span>
@@ -513,8 +508,8 @@
                   <!-- Floating tooltip above slot -->
                   <div class="prod-seg-tooltip prod-slot-tooltip">
                     <strong>{{ day.formattedDate }}</strong>
-                    <span>{{ seg.emoji }} {{ seg.name }}: <strong>{{ seg.loggedHours }}h</strong> / {{ seg.targetHours }}h</span>
-                    <small *ngIf="seg.isOverTarget" style="color:#f87171">⚠️ Over by +{{ seg.overflowHours }}h</small>
+                    <span class="inline-icon-gap"><ion-icon [name]="getCategoryIcon(seg.emoji, seg.name)"></ion-icon> {{ seg.name }}: <strong>{{ seg.loggedHours }}h</strong> / {{ seg.targetHours }}h</span>
+                    <small *ngIf="seg.isOverTarget" class="inline-icon-gap" style="color:#f87171"><ion-icon name="warning-outline"></ion-icon> Over by +{{ seg.overflowHours }}h</small>
                     <small *ngIf="!seg.isOverTarget && seg.loggedHours > 0">{{ seg.fillPct }}% of goal</small>
                     <small *ngIf="seg.loggedHours === 0">0h logged</small>
                   </div>
@@ -537,7 +532,7 @@
         <div class="prod-legend-items">
           <div *ngFor="let cat of productivityCategories" class="prod-legend-item">
             <span class="prod-legend-dot" [style.background-color]="cat.color"></span>
-            <span>{{ cat.emoji }} {{ cat.name }} ({{ cat.targetHours }}h)</span>
+            <span class="inline-icon-gap"><ion-icon [name]="getCategoryIcon(cat.emoji, cat.name)" [style.color]="cat.color"></ion-icon> {{ cat.name }} ({{ cat.targetHours }}h)</span>
           </div>
         </div>
       </div>
@@ -546,13 +541,12 @@
     <!-- BEHAVIORAL TIME INSIGHTS -->
     <div class="analytics-card behavioral-insights-card" *ngIf="productivityCategories.length > 0">
       <div class="card-header-clean">
-        <span class="card-tag">⚡ TIME RHYTHM</span>
+        <span class="card-tag inline-icon-gap"><ion-icon name="flash-outline"></ion-icon> TIME RHYTHM</span>
         <h3>Behavioral Productivity Insights</h3>
-        <p class="card-subtitle">Patterns and balance detected across your logged time blocks</p>
       </div>
       <div class="insights-row">
         <div class="insight-item highlight-insight">
-          <span class="insight-icon">🚀</span>
+          <ion-icon name="rocket-outline" class="insight-icon icon-emerald"></ion-icon>
           <div class="insight-content">
             <span class="insight-label">Peak Focus Velocity</span>
             <strong>{{ prodPeakDay.name }}</strong>
@@ -561,16 +555,16 @@
         </div>
 
         <div class="insight-item">
-          <span class="insight-icon">🏆</span>
+          <ion-icon name="trophy-outline" class="insight-icon icon-amber"></ion-icon>
           <div class="insight-content">
             <span class="insight-label">Top Category Investment</span>
-            <strong>{{ prodTopCategory.emoji }} {{ prodTopCategory.name }}</strong>
+            <strong class="inline-icon-gap"><ion-icon [name]="getCategoryIcon(prodTopCategory.emoji, prodTopCategory.name)"></ion-icon> {{ prodTopCategory.name }}</strong>
             <p>{{ prodTopCategory.totalHours }}h total logged across the selected {{ prodRange === '7d' ? '7 days' : prodRange === '14d' ? '14 days' : '30 days' }}.</p>
           </div>
         </div>
 
         <div class="insight-item">
-          <span class="insight-icon">⏳</span>
+          <ion-icon name="hourglass-outline" class="insight-icon icon-sky"></ion-icon>
           <div class="insight-content">
             <span class="insight-label">Time Leak Opportunity</span>
             <strong>{{ prodTimeLeakDailyHours }}h / day unlogged</strong>
@@ -583,22 +577,22 @@
     <!-- CATEGORY ALLOCATION & ADHERENCE BREAKDOWN -->
     <div class="analytics-card" *ngIf="productivityCategories.length > 0">
       <div class="card-header-clean">
-        <span class="card-tag">📊 TARGET BREAKDOWN</span>
-        <h3>Category Allocation & Adherence</h3>
-        <p class="card-subtitle">Daily average logged hours compared to your 24-hour target budget</p>
+        <span class="card-tag inline-icon-gap"><ion-icon name="analytics-outline"></ion-icon> TARGET BREAKDOWN</span>
+        <h3>Category Allocation &amp; Adherence</h3>
       </div>
       <div class="habit-cards-grid">
         <div *ngFor="let stat of prodCategoryStats" class="habit-card">
           <div class="habit-card-top">
             <div class="habit-info">
-              <span class="habit-emoji">{{ stat.emoji }}</span>
+              <span class="habit-emoji" [style.color]="stat.color"><ion-icon [name]="getCategoryIcon(stat.emoji, stat.name)"></ion-icon></span>
               <div>
                 <h4 class="habit-name">{{ stat.name }}</h4>
                 <span class="habit-target-hint">Target: {{ stat.targetHours }}h / day</span>
               </div>
             </div>
-            <span class="habit-status-badge" [class.badge-mastered]="stat.status === 'mastered'" [class.badge-over]="stat.status === 'over'" [class.badge-ontrack]="stat.status === 'on_track'" [class.badge-behind]="stat.status === 'behind'">
-              {{ stat.statusLabel }}
+            <span class="habit-status-badge inline-icon-gap" [class.badge-mastered]="stat.status === 'mastered'" [class.badge-over]="stat.status === 'over'" [class.badge-ontrack]="stat.status === 'on_track'" [class.badge-behind]="stat.status === 'behind'">
+              <ion-icon [name]="stat.statusIcon"></ion-icon>
+              <span>{{ stat.statusLabel }}</span>
             </span>
           </div>
           <div class="habit-card-mid">
@@ -623,10 +617,10 @@
 
     <!-- Empty State if no categories -->
     <div class="analytics-card empty-tab-card" *ngIf="productivityCategories.length === 0">
-      <div class="empty-tab-icon">⏱️</div>
+      <div class="empty-tab-icon"><ion-icon name="timer-outline"></ion-icon></div>
       <h3>No Productivity Goals Configured Yet</h3>
       <p>Allocate your 24-hour daily budget across categories to visualize time discipline.</p>
-      <a routerLink="/productivity" class="btn-tab-cta">Open Productivity Tracker ➔</a>
+      <a routerLink="/productivity" class="btn-tab-cta inline-icon-gap">Open Tracker <ion-icon name="arrow-forward-outline"></ion-icon></a>
     </div>
 
     </div> <!-- CLOSE TAB 2 (PRODUCTIVITY) -->
@@ -638,8 +632,7 @@
     <div class="analytics-card diet-analytics-card">
       <div class="prod-compare-header">
         <div class="prod-compare-title-group">
-          <h3>🥗 Nutrition & Calorie Tracking</h3>
-          <p class="card-subtitle">Monitor daily calorie intake, adherence to your budget, and macro distribution</p>
+          <h3 class="title-with-icon"><ion-icon name="nutrition-outline"></ion-icon> Nutrition &amp; Calorie Tracking</h3>
         </div>
         <div class="diet-header-right-actions">
           <!-- <div class="prod-range-pills">
@@ -647,7 +640,7 @@
             <button type="button" class="prod-range-btn" [class.active]="dietRange === '14d'" (click)="setDietRange('14d')">14 Days</button>
             <button type="button" class="prod-range-btn" [class.active]="dietRange === '30d'" (click)="setDietRange('30d')">30 Days</button>
           </div> -->
-          <a routerLink="/diet" class="btn-diet-link">Open Diet Tracker ➔</a>
+          <a routerLink="/diet" class="btn-diet-link inline-icon-gap">Open Diet Tracker <ion-icon name="arrow-forward-outline"></ion-icon></a>
         </div>
       </div>
 
@@ -658,8 +651,9 @@
           <div class="d-metric-val">
             <strong>{{ todayCalories | number:'1.0-0' }}</strong> <small>/ {{ dietGoal?.dailyCalories || 2000 }} kcal</small>
           </div>
-          <span class="d-metric-sub" [class.sub-over]="todayCalories > (dietGoal?.dailyCalories || 2000)">
-            {{ todayCalories > (dietGoal?.dailyCalories || 2000) ? ('⚠️ +' + (todayCalories - (dietGoal?.dailyCalories || 2000)) + ' kcal over') : ((dietGoal?.dailyCalories || 2000) - todayCalories + ' kcal left') }}
+          <span class="d-metric-sub inline-icon-gap" [class.sub-over]="todayCalories > (dietGoal?.dailyCalories || 2000)">
+            <ion-icon *ngIf="todayCalories > (dietGoal?.dailyCalories || 2000)" name="warning-outline"></ion-icon>
+            <span>{{ todayCalories > (dietGoal?.dailyCalories || 2000) ? ('+' + (todayCalories - (dietGoal?.dailyCalories || 2000)) + ' kcal over') : ((dietGoal?.dailyCalories || 2000) - todayCalories + ' kcal left') }}</span>
           </span>
         </div>
 
@@ -694,7 +688,7 @@
       <div class="diet-chart-stage">
         <!-- Target Line Indicator -->
         <div class="diet-chart-target-badge">
-          <span>🎯 Daily Target: {{ dietGoal?.dailyCalories || 2000 }} kcal</span>
+          <span class="inline-icon-gap"><ion-icon name="locate-outline"></ion-icon> Daily Target: {{ dietGoal?.dailyCalories || 2000 }} kcal</span>
         </div>
 
         <div class="diet-chart-scroll">
@@ -723,13 +717,13 @@
                 <!-- Hover Tooltip -->
                 <div class="diet-tooltip" [class.tooltip-over]="day.isOver">
                   <strong>{{ day.formattedDate }}</strong>
-                  <span>🔥 Calories: <strong>{{ day.calories }}</strong> / {{ day.targetCalories }} kcal</span>
+                  <span class="inline-icon-gap"><ion-icon name="flame-outline" class="icon-amber"></ion-icon> Calories: <strong>{{ day.calories }}</strong> / {{ day.targetCalories }} kcal</span>
                   <div class="tooltip-macros">
-                    <span>🟢 P: {{ day.proteinG }}g</span>
-                    <span>🔵 C: {{ day.carbsG }}g</span>
-                    <span>🔴 F: {{ day.fatG }}g</span>
+                    <span class="inline-icon-gap"><span class="macro-dot-inline dot-protein"></span> P: {{ day.proteinG }}g</span>
+                    <span class="inline-icon-gap"><span class="macro-dot-inline dot-carbs"></span> C: {{ day.carbsG }}g</span>
+                    <span class="inline-icon-gap"><span class="macro-dot-inline dot-fat"></span> F: {{ day.fatG }}g</span>
                   </div>
-                  <small *ngIf="day.isOver" class="tooltip-over-tag">⚠️ Over budget by +{{ day.calories - day.targetCalories }} kcal</small>
+                  <small *ngIf="day.isOver" class="tooltip-over-tag inline-icon-gap"><ion-icon name="warning-outline"></ion-icon> Over budget by +{{ day.calories - day.targetCalories }} kcal</small>
                   <small *ngIf="!day.isOver && day.calories > 0">{{ day.pctOfTarget }}% of daily budget</small>
                   <small *ngIf="day.calories === 0">0 kcal logged</small>
                 </div>
@@ -747,4 +741,12 @@
     </div> <!-- CLOSE TAB 3 (DIET) -->
 
   }
+
+  <!-- ==================== DETAILED GITHUB-STYLE YEARLY HEATMAP DIALOG ==================== -->
+  <app-yearly-heatmap-modal
+    *ngIf="showDetailedHeatmapModal"
+    [tasks]="tasks"
+    [completions]="completions"
+    (closed)="closeDetailedHeatmap()">
+  </app-yearly-heatmap-modal>
 </div>

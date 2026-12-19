@@ -111,6 +111,7 @@
 
 .crown-icon {
   font-size: 52px;
+  color: #f59e0b;
   position: relative;
   z-index: 1;
   filter: drop-shadow(0 6px 16px rgba(245, 158, 11, 0.4));
@@ -179,6 +180,7 @@
 
 .perk-icon {
   font-size: 20px;
+  color: #f59e0b;
   flex-shrink: 0;
 }
 
@@ -233,6 +235,13 @@
   cursor: not-allowed;
 }
 
+.btn-icon-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 /* Lock Notice */
 .lock-notice {
   font-size: 12px;
@@ -279,10 +288,15 @@
 
 .grid-card-icon {
   font-size: 22px;
+  color: #fbbf24;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.btn-desktop-playstore .grid-card-icon {
+  color: #34d399;
 }
 
 .grid-card-info {
@@ -460,11 +474,14 @@
   left: 14px;
   font-size: 11px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.85);
   background: rgba(0, 0, 0, 0.5);
-  padding: 3px 8px;
+  padding: 4px 9px;
   border-radius: 6px;
   backdrop-filter: blur(4px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .countdown-circle {
@@ -487,6 +504,12 @@
 
 .ad-mock-brand {
   margin-bottom: 16px;
+}
+
+.brand-sparkle {
+  font-size: 22px;
+  color: #fbbf24;
+  margin-bottom: 4px;
 }
 
 .ad-mock-brand h3 {
@@ -543,7 +566,11 @@
 
 .celebration-badge {
   font-size: 64px;
+  color: #10b981;
   margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   animation: bounce 0.6s ease;
 }
 
@@ -578,5 +605,8 @@
   color: #34d399;
   font-size: 14px;
   font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 

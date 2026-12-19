@@ -198,7 +198,7 @@ export class OtaService {
 
     try {
       await this.modalService.alert(
-        'App Updated! 🎉',
+        'App Updated',
         `Discipline Tracker has been updated to version ${version} with the latest features and performance enhancements.`
       );
     } catch (e) {
@@ -219,7 +219,7 @@ export class OtaService {
       const check = await OtaKit.check();
       if (check.kind === 'update_available') {
         const confirmed = await this.modalService.confirm(
-          'Update Available 🚀',
+          'Update Available',
           `A new version (${check.latest?.version}) is available. Would you like to download and update now?`,
           'Update Now'
         );
@@ -227,7 +227,7 @@ export class OtaService {
           await this.startDownloadAndRestart(check.latest?.version);
         }
       } else {
-        await this.modalService.alert('Up to Date ✅', 'You are already running the latest version of Discipline Tracker.');
+        await this.modalService.alert('Up to Date', 'You are already running the latest version of Discipline Tracker.');
       }
     } catch (err: any) {
       await this.modalService.alert('Check Failed', 'Could not reach the update server. Please check your internet connection.');

@@ -113,6 +113,42 @@
     text-align: center !important;
     box-sizing: border-box !important;
   }
+
+  .day-meter-card {
+    padding: 16px 14px;
+  }
+
+  .meter-stat-pills {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .meter-pill.inline-icon-gap {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10.5px;
+    padding: 5px 7px;
+    white-space: nowrap;
+  }
+
+  .meter-pill ion-icon {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .meter-stat-pills {
+    gap: 4px;
+  }
+
+  .meter-pill.inline-icon-gap {
+    font-size: 10px;
+    padding: 5px 5px;
+    gap: 3px;
+  }
 }
 
 /* Date Navigator */
@@ -1554,3 +1590,38 @@
 }
 
 
+
+.title-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon-label,
+.inline-icon-gap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-compare,
+.date-nav-btn,
+.btn-delete-log,
+.btn-modal-close,
+.btn-remove-cat,
+.cat-emoji-box,
+.cat-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.cat-icon-btn {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.cat-icon-btn:hover {
+  border-color: var(--accent-primary);
+}

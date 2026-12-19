@@ -1,19 +1,15 @@
 <div class="settings-page">
-  <div class="header">
-    <h2>⚙️ Account & Profile Settings</h2>
-    <p>Manage your personal profile, customize your discipline avatar, and configure hydration reminders.</p>
-  </div>
 
   @if (isLoading) {
     <app-loader message="Loading your account settings..." subMessage="Fetching profile preferences and hydration configuration"></app-loader>
   } @else {
     <div class="settings-container">
-      
-      <!-- PROFILE CARD -->
-      <div class="settings-card">
+
+      <!-- LEFT COLUMN: PROFILE CARD -->
+      <section class="settings-card profile-card">
         <div class="card-header">
-          <h3>👤 Edit Personal Profile</h3>
-          <span class="badge-status">Active Account</span>
+          <h3 class="title-with-icon"><ion-icon name="person-outline"></ion-icon> Profile</h3>
+          <span class="badge-status">Active</span>
         </div>
 
         <div class="profile-preview">
@@ -25,11 +21,10 @@
         </div>
 
         <form (ngSubmit)="saveProfile()" class="settings-form">
-          
-          <!-- Full Name (Editable) -->
           <div class="form-group">
-            <label class="form-label">Full Name</label>
+            <label class="form-label" for="settings-full-name">Full Name</label>
             <input
+              id="settings-full-name"
               type="text"
               [(ngModel)]="userName"
               name="userName"
@@ -39,25 +34,23 @@
             />
           </div>
 
-          <!-- Email (Strictly Non-Editable) -->
           <div class="form-group">
             <div class="label-with-lock">
-              <label class="form-label">Email Address</label>
-              <span class="locked-tag">🔒 Non-editable</span>
+              <label class="form-label" for="settings-email">Email Address</label>
+              <span class="locked-tag"><ion-icon name="lock-closed-outline"></ion-icon> Locked</span>
             </div>
             <input
+              id="settings-email"
               type="email"
               [value]="userEmail"
               disabled
               readonly
               class="form-control form-control-disabled"
             />
-            <small class="hint-text">For security reasons, account email addresses cannot be altered.</small>
           </div>
 
-          <!-- Avatar Emoji Selector (Editable) -->
           <div class="form-group">
-            <label class="form-label">Choose Avatar Emoji</label>
+            <label class="form-label">Avatar</label>
             <div class="emoji-grid">
               <button
                 type="button"
@@ -70,137 +63,127 @@
             </div>
           </div>
 
-          <!-- Save Button -->
           <div class="form-actions">
             <button
               type="submit"
               class="btn-save w-100"
               [disabled]="isSaving">
-              <span *ngIf="isSaving">Saving... ⏳</span>
-              <span *ngIf="!isSaving">💾 Save Profile Changes</span>
+              <span class="btn-icon-label" *ngIf="isSaving"><ion-icon name="hourglass-outline"></ion-icon> Saving...</span>
+              <span class="btn-icon-label" *ngIf="!isSaving"><ion-icon name="save-outline"></ion-icon> Save Profile</span>
             </button>
           </div>
-
         </form>
-      </div>
+      </section>
 
-      <!-- THEME & APPEARANCE CARD -->
-      <div class="settings-card">
-        <div class="card-header">
-          <div>
-            <h3>🎨 Appearance & Theme</h3>
-            <p class="card-desc">Personalize the look and feel of your Discipline Tracker interface.</p>
-          </div>
-          <span class="badge-status">
-            {{ (themeService.theme$ | async) | titlecase }} Mode
-          </span>
-        </div>
+      <!-- RIGHT COLUMN: THEME + HYDRATION STACK -->
+      <div class="settings-stack">
 
-        <div class="theme-options-grid">
-          <div
-            *ngFor="let opt of themeOptions"
-            class="theme-card-option"
-            [class.active]="(themeService.theme$ | async) === opt.value"
-            (click)="selectTheme(opt.value)">
-            <div class="theme-icon-box">{{ opt.icon }}</div>
-            <div class="theme-option-info">
-              <span class="theme-option-title">{{ opt.label }}</span>
-              <span class="theme-option-desc">{{ opt.desc }}</span>
-            </div>
-            <div class="theme-check" *ngIf="(themeService.theme$ | async) === opt.value">✓</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- HYDRATION & SOUND REMINDERS CARD -->
-      <div class="settings-card hydration-card">
-        <div class="card-header">
-          <div>
-            <h3>💧 Hydration & Audio Reminders</h3>
-            <p class="card-desc">Scheduled water reminders to keep focus and discipline sharp.</p>
-          </div>
-          <span class="badge-status" [class.badge-inactive]="!hydrationEnabled">
-            {{ hydrationEnabled ? 'Active' : 'Muted' }}
-          </span>
-        </div>
-
-        <div class="hydration-settings-form">
-          
-          <!-- Enable Reminder Switch -->
-          <div class="setting-row">
-            <div class="setting-meta">
-              <span class="setting-title">Enable Hydration Reminders</span>
-              <span class="setting-desc">Show on-screen popups and alerts during active tracking</span>
-            </div>
-            <label class="switch">
-              <input type="checkbox" [(ngModel)]="hydrationEnabled">
-              <span class="slider"></span>
-            </label>
+        <!-- THEME & APPEARANCE CARD -->
+        <section class="settings-card">
+          <div class="card-header">
+            <h3 class="title-with-icon"><ion-icon name="color-palette-outline"></ion-icon> Appearance</h3>
+            <span class="badge-status badge-neutral">
+              {{ (themeService.theme$ | async) | titlecase }}
+            </span>
           </div>
 
-          <!-- Sound Alert Switch & Test -->
-          <div class="setting-row">
-            <div class="setting-meta">
-              <span class="setting-title">Voice & Chime Sound Alert (🔊)</span>
-              <span class="setting-desc">Plays a water chime and announces: <em>"Take a moment and have some water"</em></span>
-            </div>
-            <div class="sound-controls">
-              <button type="button" class="btn-test-sound" (click)="testChime()" title="Play a preview alert">
-                <span>🔊 Test Alert</span>
-              </button>
+          <div class="theme-options-grid">
+            <button
+              type="button"
+              *ngFor="let opt of themeOptions"
+              class="theme-card-option"
+              [class.active]="(themeService.theme$ | async) === opt.value"
+              (click)="selectTheme(opt.value)">
+              <div class="theme-icon-box"><ion-icon [name]="opt.icon"></ion-icon></div>
+              <div class="theme-option-info">
+                <span class="theme-option-title">{{ opt.label }}</span>
+                <span class="theme-option-desc">{{ opt.desc }}</span>
+              </div>
+              <span class="theme-check" *ngIf="(themeService.theme$ | async) === opt.value">
+                <ion-icon name="checkmark-circle-outline"></ion-icon>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- HYDRATION & SOUND REMINDERS CARD -->
+        <section class="settings-card hydration-card">
+          <div class="card-header">
+            <h3 class="title-with-icon"><ion-icon name="water-outline" class="icon-sky"></ion-icon> Hydration Reminders</h3>
+            <span class="badge-status" [class.badge-inactive]="!hydrationEnabled">
+              {{ hydrationEnabled ? 'Active' : 'Muted' }}
+            </span>
+          </div>
+
+          <div class="hydration-settings-form">
+            <div class="setting-row">
+              <div class="setting-meta">
+                <span class="setting-title">Enable Reminders</span>
+                <span class="setting-desc">On-screen water prompts while tracking</span>
+              </div>
               <label class="switch">
-                <input type="checkbox" [(ngModel)]="hydrationSoundEnabled" [disabled]="!hydrationEnabled">
+                <input type="checkbox" [(ngModel)]="hydrationEnabled">
                 <span class="slider"></span>
               </label>
             </div>
-          </div>
 
-          <!-- Alert Time Duration / Interval Options -->
-          <div class="setting-section">
-            <label class="form-label">Alert Interval Frequency</label>
-            <p class="hint-text">Choose how frequently you want hydration alerts to trigger:</p>
-            <div class="interval-chips">
+            <div class="setting-row">
+              <div class="setting-meta">
+                <span class="setting-title">Sound &amp; Voice Alert</span>
+                <span class="setting-desc">Plays a chime when it's time to drink</span>
+              </div>
+              <div class="sound-controls">
+                <button type="button" class="btn-test-sound" (click)="testChime()" title="Play a preview alert">
+                  <ion-icon name="volume-high-outline"></ion-icon>
+                  <span>Test</span>
+                </button>
+                <label class="switch">
+                  <input type="checkbox" [(ngModel)]="hydrationSoundEnabled" [disabled]="!hydrationEnabled">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-section">
+              <label class="form-label">Reminder Interval</label>
+              <div class="interval-chips">
+                <button
+                  type="button"
+                  *ngFor="let opt of intervalOptions"
+                  class="interval-chip"
+                  [class.active]="hydrationIntervalMinutes === opt.value"
+                  [disabled]="!hydrationEnabled"
+                  (click)="setInterval(opt.value)">
+                  {{ opt.label }}
+                </button>
+              </div>
+            </div>
+
+            <div class="form-actions">
               <button
                 type="button"
-                *ngFor="let opt of intervalOptions"
-                class="interval-chip"
-                [class.active]="hydrationIntervalMinutes === opt.value"
-                [disabled]="!hydrationEnabled"
-                (click)="setInterval(opt.value)">
-                {{ opt.label }}
+                class="btn-save btn-hydration-save w-100"
+                (click)="saveHydrationSettings()">
+                <span class="btn-icon-label"><ion-icon name="save-outline"></ion-icon> Save Hydration Settings</span>
               </button>
             </div>
           </div>
+        </section>
 
-          <!-- Save Hydration Settings Button -->
-          <div class="form-actions">
-            <button
-              type="button"
-              class="btn-save btn-hydration-save w-100"
-              (click)="saveHydrationSettings()">
-              <span>💾 Save Hydration Preferences</span>
+        <!-- MOBILE SESSION & LOGOUT CARD -->
+        <section class="settings-card logout-card">
+          <div class="card-header">
+            <h3 class="title-with-icon"><ion-icon name="log-out-outline" class="icon-danger"></ion-icon> Session</h3>
+          </div>
+          <div class="logout-card-content">
+            <p class="hint-text">Your habits, time logs, and nutrition data stay safely synced in the cloud.</p>
+            <button type="button" class="btn-settings-logout w-100" (click)="logout()">
+              <span class="btn-icon-label"><ion-icon name="log-out-outline"></ion-icon> Logout</span>
             </button>
           </div>
+        </section>
 
-        </div>
       </div>
-
-      <!-- SESSION & LOGOUT CARD -->
-      <div class="settings-card logout-card">
-        <div class="card-header">
-          <div>
-            <h3>🚪 Account Session</h3>
-            <p class="card-desc">End your active session on this device.</p>
-          </div>
-        </div>
-        <div class="logout-card-content">
-          <p class="hint-text">Your habits, consistency matrix, time logs, and nutrition data are securely stored in the cloud.</p>
-          <button type="button" class="btn-settings-logout w-100" (click)="logout()">
-            <span>Logout 🚪</span>
-          </button>
-        </div>
-      </div>
-
     </div>
   }
 </div>

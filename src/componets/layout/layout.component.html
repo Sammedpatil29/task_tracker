@@ -1,13 +1,14 @@
 <div class="app-shell">
-  <!-- SLIM ICON-ONLY SIDEBAR -->
-  <aside class="sidebar">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" [class.collapsed]="isSidebarCollapsed">
     <div class="sidebar-header">
       <div class="logo" title="Discipline Tracker">
         <span class="logo-icon">🔥</span>
+        <span class="logo-text">Discipline</span>
       </div>
     </div>
 
-    <!-- Navigation Menu (Icons only) -->
+    <!-- Navigation Menu -->
     <nav class="sidebar-nav">
       <a
         *ngFor="let item of navItems"
@@ -15,9 +16,27 @@
         routerLinkActive="active"
         [title]="item.label"
         class="nav-link">
-        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-icon"><ion-icon [name]="item.icon"></ion-icon></span>
+        <span class="nav-label">{{ item.shortLabel }}</span>
       </a>
     </nav>
+
+    <!-- Collapse / Expand Toggle (Web/Desktop only) -->
+    <div class="sidebar-footer">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        (click)="toggleSidebar()"
+        [title]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+        [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+        @if (isSidebarCollapsed) {
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        } @else {
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        }
+        <span class="collapse-label">Collapse</span>
+      </button>
+    </div>
   </aside>
 
   <!-- MAIN WRAPPER -->
@@ -25,7 +44,8 @@
     <!-- TOP NAV -->
     <header class="topbar">
       <div class="topbar-left">
-        📈<span class="app-brand"> Discipline Tracker</span>
+        <ion-icon name="trending-up-outline" class="brand-accent-icon"></ion-icon>
+        <span class="app-brand">Discipline Tracker</span>
       </div>
 
       <div class="topbar-right">
@@ -51,7 +71,7 @@
 
         <!-- Today Water Quick Indicator -->
         <div class="topbar-water-pill" [routerLink]="['/diet']" title="Today's Water Intake - Click to view Diet Tracker">
-          <span class="topbar-water-icon">💧</span>
+          <ion-icon name="water-outline" class="topbar-water-icon"></ion-icon>
           <span class="topbar-water-text">
             <strong>{{ tracker.todayWater$ | async }}</strong> <span class="topbar-water-sub">/ {{ tracker.waterGoal$ | async }} ml</span>
           </span>
@@ -68,7 +88,11 @@
           [class.premium-expired]="!(premiumService.isPremium$ | async)"
           (click)="onPremiumBadgeClick()"
           [title]="(premiumService.isPremium$ | async) ? ('Premium Active: ' + (premiumService.remainingFormatted$ | async) + ' remaining') : 'Free Pass: Watch 1 ad to unlock 24h access!'">
-          <span class="premium-crown-icon">{{ (premiumService.isPremium$ | async) ? '👑' : '🔒' }}</span>
+          @if (premiumService.isPremium$ | async) {
+            <ion-icon class="premium-crown-icon" name="ribbon-outline"></ion-icon>
+          } @else {
+            <ion-icon class="premium-crown-icon" name="lock-closed-outline"></ion-icon>
+          }
           <span class="premium-label">
             <ng-container *ngIf="premiumService.isPremium$ | async">
               <strong>Premium</strong> <span class="premium-time">{{ premiumService.remainingFormatted$ | async }}</span>
@@ -81,10 +105,18 @@
 
         <!-- Theme Toggle Button -->
         <button
+          type="button"
           class="btn-theme-toggle"
+          [class.is-dark]="themeService.isDark$ | async"
+          [class.is-light]="!(themeService.isDark$ | async)"
           (click)="toggleTheme()"
-          [title]="(themeService.isDark$ | async) ? 'Switch to Light Mode ☀️' : 'Switch to Dark Mode 🌙'">
-          <span class="theme-icon">{{ (themeService.isDark$ | async) ? '☀️' : '🌙' }}</span>
+          [title]="(themeService.isDark$ | async) ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+          [attr.aria-label]="(themeService.isDark$ | async) ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+          @if (themeService.isDark$ | async) {
+            <ion-icon class="theme-icon" name="sunny-outline"></ion-icon>
+          } @else {
+            <ion-icon class="theme-icon" name="moon-outline"></ion-icon>
+          }
         </button>
 
         <div class="user-pill">
@@ -92,7 +124,7 @@
           <span class="name">{{ userName | titlecase }}</span>
         </div>
         <button class="btn-logout" (click)="logout()" title="Sign out of account">
-          <span>Logout 🚪</span>
+          <span class="btn-icon-label">Logout <ion-icon name="log-out-outline"></ion-icon></span>
         </button>
       </div>
     </header>
@@ -106,15 +138,17 @@
   <!-- HYDRATION ALERT FLOATING TOAST -->
   <div class="hydration-toast" *ngIf="hydrationService.showReminder$ | async">
     <div class="toast-glass">
-      <div class="toast-icon">💧</div>
+      <div class="toast-icon"><ion-icon name="water-outline"></ion-icon></div>
       <div class="toast-content">
         <h4 class="toast-title">Hydration Reminder</h4>
-        <p class="toast-text">Take a moment and have some water 🥤</p>
+        <p class="toast-text">Take a moment and have some water</p>
       </div>
       <button class="toast-btn-action" (click)="hydrationService.dismissReminder()" title="Done">
-        Got it! ✨
+        <span class="btn-icon-label">Got it <ion-icon name="checkmark-outline"></ion-icon></span>
       </button>
-      <button class="toast-close" (click)="hydrationService.dismissReminder()" title="Dismiss">✕</button>
+      <button class="toast-close" (click)="hydrationService.dismissReminder()" title="Dismiss">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
     </div>
   </div>
 
@@ -125,7 +159,9 @@
       <div class="card-ambient-glow"></div>
 
       <!-- Close Button -->
-      <button type="button" class="btn-prompt-close" (click)="closeTrackPrompt()" title="Close">✕</button>
+      <button type="button" class="btn-prompt-close" (click)="closeTrackPrompt()" title="Close">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
 
       <div class="prompt-header">
         <h2 class="prompt-title">What to log today?</h2>
@@ -135,7 +171,7 @@
       <div class="prompt-water-card">
         <div class="prompt-water-row">
           <div class="prompt-water-meta" (click)="selectTrackOption('/diet')" title="View in Diet Tracker">
-            <span class="prompt-water-icon">💧</span>
+            <span class="prompt-water-icon"><ion-icon name="water-outline"></ion-icon></span>
             <div class="prompt-water-text">
               <span class="prompt-water-label">Water Intake</span>
               <div class="prompt-water-count">
@@ -186,13 +222,89 @@
           class="prompt-opt-card"
           [style.--opt-accent]="opt.color"
           (click)="selectTrackOption(opt.path)">
-          <div class="opt-icon-bubble">{{ opt.icon }}</div>
+          <div class="opt-icon-bubble" [style.color]="opt.color"><ion-icon [name]="opt.icon"></ion-icon></div>
           <div class="opt-info">
             <h3 class="opt-title">{{ opt.title }}</h3>
             <span class="opt-badge" *ngIf="opt.badge">{{ opt.badge }}</span>
           </div>
-          <span class="opt-arrow">➔</span>
+          <ion-icon name="arrow-forward-outline" class="opt-arrow"></ion-icon>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREMIUM ACCESS ACTIVE POPUP -->
+  <div
+    class="premium-status-backdrop"
+    *ngIf="showPremiumStatusModal && (premiumService.isPremium$ | async)"
+    (click)="closePremiumStatusModal()">
+    <div class="premium-status-card" (click)="$event.stopPropagation()">
+      <div class="premium-status-header">
+        <h3 class="premium-status-title">
+          <ion-icon name="ribbon-outline" class="premium-title-icon"></ion-icon>
+          <span>Premium Access Active</span>
+        </h3>
+        <button
+          type="button"
+          class="premium-status-close"
+          [disabled]="isSupportAdLoading"
+          (click)="closePremiumStatusModal()"
+          title="Close">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="premium-status-body">
+        <div class="premium-time-box">
+          <div class="premium-time-row">
+            <span class="premium-time-label">Time Remaining</span>
+            <strong class="premium-time-value">{{ premiumService.remainingFormatted$ | async }}</strong>
+          </div>
+          <p class="premium-expiry-text" *ngIf="premiumExpiryFormatted">
+            {{ premiumExpiryFormatted }}
+          </p>
+        </div>
+
+        <p class="premium-status-desc">
+          Your 24-hour daily pass is active! All streaks, matrix cards, productivity intervals, and nutrition tracking features are fully unlocked.
+        </p>
+
+        <!-- Support by Watching Ads (Mobile App Only, After Premium Activation) -->
+        <div class="support-ad-section" *ngIf="isNativeApp && (premiumService.isPremium$ | async)">
+          <button
+            type="button"
+            class="btn-support-ad"
+            [disabled]="isSupportAdLoading || (admobService.isAdLoading$ | async)"
+            (click)="onWatchSupportAd()">
+            <span class="btn-icon-label" *ngIf="!(isSupportAdLoading || (admobService.isAdLoading$ | async))">
+              <ion-icon name="heart-outline"></ion-icon>
+              <span>Support by watching ads</span>
+            </span>
+            <span class="btn-icon-label" *ngIf="isSupportAdLoading || (admobService.isAdLoading$ | async)">
+              <ion-icon name="hourglass-outline"></ion-icon>
+              <span>Loading Reward Ad...</span>
+            </span>
+          </button>
+          <p class="support-ad-hint">Optional reward ad to support the app (does not add extra time)</p>
+
+          <div
+            class="support-ad-feedback"
+            *ngIf="supportAdFeedback"
+            [class.feedback-success]="supportAdFeedbackType === 'success'"
+            [class.feedback-info]="supportAdFeedbackType === 'info'">
+            {{ supportAdFeedback }}
+          </div>
+        </div>
+      </div>
+
+      <div class="premium-status-footer">
+        <button
+          type="button"
+          class="btn-premium-status-ok"
+          [disabled]="isSupportAdLoading"
+          (click)="closePremiumStatusModal()">
+          Got it
+        </button>
       </div>
     </div>
   </div>

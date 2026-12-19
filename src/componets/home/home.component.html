@@ -7,21 +7,25 @@
       <!-- HERO HEADER -->
       <div class="dashboard-header">
         <div class="header-text">
-          <h1 class="page-title">🔥 Small habits. Massive momentum.</h1>
-          <p class="page-subtitle">Track consistency, build unshakeable discipline, and hit your weekly targets.</p>
+          <h1 class="page-title title-with-icon">
+            <ion-icon name="flame-outline" class="icon-amber"></ion-icon>
+            <span>Small habits. Massive momentum.</span>
+          </h1>
         </div>
         <div class="header-actions">
           @if (showWaterReminder) {
             <div class="water-alert-pill" title="Take a moment and have some water" (click)="hydrationService.dismissReminder()">
-              <span>💧</span>
+              <ion-icon name="water-outline"></ion-icon>
             </div>
           }
           <div class="home-action-btns">
             <a routerLink="/analytics" [queryParams]="{ tab: 'discipline' }" class="btn-analytics-link" title="View Discipline & Momentum Analytics">
-              📊 View Analytics ➔
+              <ion-icon name="analytics-outline"></ion-icon>
+              <span>View Analytics</span>
+              <ion-icon name="arrow-forward-outline"></ion-icon>
             </a>
             <button class="btn-primary-action" (click)="addTaskPrompt()">
-              <span>➕ Add New Habit</span>
+              <span class="btn-icon-label"><ion-icon name="add-outline"></ion-icon> Add New Habit</span>
             </button>
           </div>
         </div>
@@ -31,7 +35,7 @@
       <section class="kpi-grid">
         <div class="kpi-card highlight">
           <div class="kpi-header">
-            <span class="label">🎯 Discipline Score</span>
+            <span class="label label-with-icon"><ion-icon name="locate-outline"></ion-icon> Discipline Score</span>
           </div>
           <div class="kpi-body">
             <span class="value">{{ disciplineScore() }}</span>
@@ -41,7 +45,7 @@
 
         <div class="kpi-card">
           <div class="kpi-header">
-            <span class="label">📅 Today</span>
+            <span class="label label-with-icon"><ion-icon name="today-outline"></ion-icon> Today</span>
           </div>
           <div class="kpi-body">
             <span class="value">{{ todayPercentage() }}%</span>
@@ -50,7 +54,7 @@
 
         <div class="kpi-card">
           <div class="kpi-header">
-            <span class="label">🗓️ Weekly Avg</span>
+            <span class="label label-with-icon"><ion-icon name="calendar-outline"></ion-icon> Weekly Avg</span>
           </div>
           <div class="kpi-body">
             <span class="value">{{ weeklyPercentage() }}%</span>
@@ -59,7 +63,7 @@
 
         <div class="kpi-card">
           <div class="kpi-header">
-            <span class="label">📆 Monthly Avg</span>
+            <span class="label label-with-icon"><ion-icon name="calendar-number-outline"></ion-icon> Monthly Avg</span>
           </div>
           <div class="kpi-body">
             <span class="value">{{ monthlyPercentage() }}%</span>
@@ -68,25 +72,33 @@
 
         <div class="kpi-card">
           <div class="kpi-header">
-            <span class="label">💪 Strongest Habit</span>
+            <span class="label label-with-icon"><ion-icon name="barbell-outline"></ion-icon> Strongest Habit</span>
           </div>
           <div class="kpi-body">
-            <span class="task-highlight">{{ strongestTask() ? '🔥 ' + strongestTask() : '—' }}</span>
+            <span class="task-highlight task-with-icon" *ngIf="strongestTask()">
+              <ion-icon name="flame-outline" class="icon-amber"></ion-icon>
+              <span>{{ strongestTask() }}</span>
+            </span>
+            <span class="task-highlight" *ngIf="!strongestTask()">—</span>
           </div>
         </div>
 
         <div class="kpi-card">
           <div class="kpi-header">
-            <span class="label">⚠️ Focus Habit</span>
+            <span class="label label-with-icon"><ion-icon name="warning-outline"></ion-icon> Focus Habit</span>
           </div>
           <div class="kpi-body">
-            <span class="task-highlight">{{ weakestTask() ? '🧊 ' + weakestTask() : '—' }}</span>
+            <span class="task-highlight task-with-icon" *ngIf="weakestTask()">
+              <ion-icon name="snow-outline" class="icon-sky"></ion-icon>
+              <span>{{ weakestTask() }}</span>
+            </span>
+            <span class="task-highlight" *ngIf="!weakestTask()">—</span>
           </div>
         </div>
 
         <div class="kpi-card">
           <div class="kpi-header">
-            <span class="label">🔥 Current Streak</span>
+            <span class="label label-with-icon"><ion-icon name="flame-outline" class="icon-amber"></ion-icon> Current Streak</span>
           </div>
           <div class="kpi-body">
             <span class="value">{{ currentStreak() }}</span>
@@ -100,7 +112,6 @@
         <div class="section-header">
           <div class="section-title-group">
             <h2 class="section-title">Consistency Heatmap</h2>
-            <p class="section-subtitle">Visual representation of daily habit completions</p>
           </div>
 
           <!-- Heatmap Controls -->
@@ -150,7 +161,6 @@
         <div class="section-header table-controls-header">
           <div class="section-title-group">
             <h2 class="section-title">Habit Log & Daily Matrix</h2>
-            <p class="section-subtitle">Check off your habits as you complete them throughout each day</p>
           </div>
 
           <!-- Date Filters & Actions -->
@@ -187,7 +197,7 @@
                 </div>
               }
               <button class="btn-secondary-action" (click)="exportCSV()">
-                <span>📤 Export CSV</span>
+                <span class="btn-icon-label"><ion-icon name="download-outline"></ion-icon> Export CSV</span>
               </button>
             </div>
           </div>
@@ -199,12 +209,12 @@
             <table class="tracker-table">
               <thead>
                 <tr>
-                  <th class="sticky-col task-col">📌 Habit / Target / Status</th>
+                  <th class="sticky-col task-col"><span class="label-with-icon"><ion-icon name="pin-outline"></ion-icon> Habit / Target / Status</span></th>
                   <th *ngFor="let d of dates"
                       [class.today-col]="d === todayStr"
                       class="date-col">
                     <span *ngIf="d !== todayStr">{{ d | date:'dd MMM' }}</span>
-                    <span *ngIf="d === todayStr" class="today-tag">📍 Today</span>
+                    <span *ngIf="d === todayStr" class="today-tag"><ion-icon name="location-outline"></ion-icon> Today</span>
                   </th>
                 </tr>
               </thead>
@@ -216,7 +226,7 @@
                   <!-- Combined Task Column: Delete + Toggle + Name + Target -->
                   <td class="sticky-col task-col task-name-cell">
                     <button class="btn-delete-habit" (click)="deleteTask(task)" title="Delete Habit">
-                      🗑️
+                      <ion-icon name="trash-outline"></ion-icon>
                     </button>
 
                     <label class="switch" [title]="task.enabled ? 'Disable habit' : 'Enable habit'">
@@ -247,7 +257,7 @@
           </div>
         } @else {
           <div class="add-task-empty" (click)="addTaskPrompt()">
-            <span class="empty-icon">➕</span>
+            <span class="empty-icon"><ion-icon name="add-outline"></ion-icon></span>
             <span class="empty-title">No habits tracked yet</span>
             <span class="empty-desc">Click here to create your first discipline habit.</span>
           </div>

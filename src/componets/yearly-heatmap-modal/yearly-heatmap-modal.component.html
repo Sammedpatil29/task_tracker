@@ -1,0 +1,161 @@
+<div class="gh-modal-backdrop" (click)="close()">
+  <div class="gh-modal-dialog" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="gh-modal-header">
+      <div>
+        <h3 class="gh-modal-title">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>Yearly Consistency Heatmap</span>
+        </h3>
+      </div>
+      <button
+        type="button"
+        class="gh-modal-close"
+        (click)="close()"
+        title="Close">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Filters Toolbar -->
+    <div class="gh-controls-bar">
+      <div class="gh-filter-group">
+        <label class="gh-filter-label" for="heatmap-habit-select">Habit</label>
+        <select
+          id="heatmap-habit-select"
+          class="gh-select"
+          [(ngModel)]="selectedHeatmapHabitId"
+          (ngModelChange)="onFilterChange()">
+          <option value="all">All Habits</option>
+          <option *ngFor="let task of tasks" [value]="task.id.toString()">
+            {{ task.name }}{{ task.enabled === false ? ' (Paused)' : '' }}
+          </option>
+        </select>
+      </div>
+
+      <div class="gh-filter-group gh-filter-year">
+        <label class="gh-filter-label" for="heatmap-year-select">Year</label>
+        <select
+          id="heatmap-year-select"
+          class="gh-select"
+          [(ngModel)]="selectedHeatmapYear"
+          (ngModelChange)="onFilterChange()">
+          <option *ngFor="let yr of heatmapYears" [ngValue]="yr">
+            {{ yr }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <!-- GitHub Contribution Count Header -->
+    <div class="gh-summary-heading">
+      <strong>{{ yearlyHeatmapStats.totalCompletions }}</strong>
+      {{ yearlyHeatmapStats.totalCompletions === 1 ? 'completion' : 'completions' }}
+      <span *ngIf="isSingleHabitFilter"> for <strong>{{ selectedHabitName }}</strong></span>
+      in <strong>{{ selectedHeatmapYear }}</strong>
+    </div>
+
+    <!-- Authentic GitHub Graph Box -->
+    <div class="gh-graph-box">
+      <div class="gh-graph-inner">
+        <!-- Fixed Weekday Labels Column -->
+        <div class="gh-weekdays-col" aria-hidden="true">
+          <div class="gh-months-spacer"></div>
+          <div class="gh-weekday-label" *ngFor="let lbl of weekdayLabels">{{ lbl }}</div>
+        </div>
+
+        <!-- Horizontally Scrollable Months + 52/53 Week Columns -->
+        <div class="gh-grid-scroll">
+          <div class="gh-grid-wrapper">
+            <!-- Month Labels Row -->
+            <div
+              class="gh-months-row"
+              [style.grid-template-columns]="'repeat(' + yearlyHeatmapWeeks.length + ', var(--gh-cell-size))'">
+              <span
+                class="gh-month-label"
+                *ngFor="let m of yearlyHeatmapMonths"
+                [style.grid-column]="(m.weekIndex + 1) + ' / span 2'">
+                {{ m.label }}
+              </span>
+            </div>
+
+            <!-- 7-Row x 52/53-Column Contribution Grid -->
+            <div class="gh-weeks-grid">
+              <div class="gh-week-col" *ngFor="let week of yearlyHeatmapWeeks">
+                <button
+                  type="button"
+                  *ngFor="let cell of week"
+                  class="gh-day-cell"
+                  [attr.data-level]="cell.isOutsideYear ? null : cell.intensity"
+                  [class.gh-outside-year]="cell.isOutsideYear"
+                  [class.gh-future]="cell.isFuture"
+                  [class.gh-today]="cell.isToday"
+                  [class.gh-selected]="hoveredHeatmapCell?.date === cell.date && !cell.isOutsideYear"
+                  [disabled]="cell.isOutsideYear"
+                  [title]="cell.tooltip"
+                  [attr.aria-label]="cell.tooltip"
+                  (mouseenter)="selectCell(cell)"
+                  (click)="selectCell(cell)">
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar: Selected Day Readout + GitHub Less/More Legend -->
+      <div class="gh-graph-footer">
+        <div class="gh-hover-readout">
+          <span *ngIf="hoveredHeatmapCell">{{ hoveredHeatmapCell.tooltip }}</span>
+          <span *ngIf="!hoveredHeatmapCell" class="gh-hover-placeholder">Hover or tap any square to inspect that day</span>
+        </div>
+
+        <div class="gh-legend" *ngIf="!isSingleHabitFilter">
+          <span>Less</span>
+          <span class="gh-legend-cell" data-level="0"></span>
+          <span class="gh-legend-cell" data-level="1"></span>
+          <span class="gh-legend-cell" data-level="2"></span>
+          <span class="gh-legend-cell" data-level="3"></span>
+          <span class="gh-legend-cell" data-level="4"></span>
+          <span>More</span>
+        </div>
+
+        <div class="gh-legend" *ngIf="isSingleHabitFilter">
+          <span>Missed</span>
+          <span class="gh-legend-cell" data-level="0"></span>
+          <span class="gh-legend-cell" data-level="4"></span>
+          <span>Completed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Year Metrics Strip -->
+    <div class="gh-stats-grid">
+      <div class="gh-stat-card">
+        <span class="gh-stat-label">Total Completions</span>
+        <strong class="gh-stat-value">{{ yearlyHeatmapStats.totalCompletions }}</strong>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-label">Active Days</span>
+        <strong class="gh-stat-value">{{ yearlyHeatmapStats.activeDays }}</strong>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-label">Longest Streak</span>
+        <strong class="gh-stat-value">{{ yearlyHeatmapStats.longestStreak }}d</strong>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-label">Consistency Rate</span>
+        <strong class="gh-stat-value">{{ yearlyHeatmapStats.completionRate }}%</strong>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="gh-modal-footer">
+      <button type="button" class="gh-btn-close" (click)="close()">
+        Close
+      </button>
+    </div>
+
+  </div>
+</div>

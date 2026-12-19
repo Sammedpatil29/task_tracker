@@ -18,12 +18,13 @@
         <swiper-slide *ngFor="let slide of onboardingSlides">
           <div class="slide-card">
             <div class="slide-badge" [style.background]="slide.badgeBg" [style.color]="slide.badgeColor">
-              {{ slide.badge }}
+              <ion-icon [name]="slide.badgeIcon"></ion-icon>
+              <span>{{ slide.badge }}</span>
             </div>
 
             <div class="slide-hero-visual">
               <div class="hero-halo"></div>
-              <span class="hero-icon">{{ slide.icon }}</span>
+              <ion-icon class="hero-icon" [name]="slide.icon" [style.color]="slide.badgeColor"></ion-icon>
             </div>
 
             <h2 class="slide-title">
@@ -34,7 +35,10 @@
             <p class="slide-desc">{{ slide.subtitle }}</p>
 
             <div class="chips-row">
-              <span class="feature-chip" *ngFor="let chip of slide.chips">{{ chip }}</span>
+              <span class="feature-chip" *ngFor="let chip of slide.chips">
+                <ion-icon [name]="chip.icon"></ion-icon>
+                <span>{{ chip.label }}</span>
+              </span>
             </div>
           </div>
         </swiper-slide>
@@ -50,20 +54,20 @@
     <!-- Header -->
     <div class="auth-header">
       <h1 *ngIf="mode === 'login'">
-        Welcome Back
-        <span class="emoji">{{ emoji }}</span>
+        <span>Welcome Back</span>
+        <ion-icon class="header-icon" [name]="emoji"></ion-icon>
       </h1>
       <h1 *ngIf="mode === 'signup' && !otpStep">
-        Create Account
-        <span class="emoji">{{ emoji }}</span>
+        <span>Create Account</span>
+        <ion-icon class="header-icon" [name]="emoji"></ion-icon>
       </h1>
       <h1 *ngIf="mode === 'signup' && otpStep">
-        Verify Your Email
-        <span class="emoji">📬</span>
+        <span>Verify Your Email</span>
+        <ion-icon class="header-icon" name="mail-open-outline"></ion-icon>
       </h1>
       <h1 *ngIf="mode === 'forgot'">
-        Reset Password
-        <span class="emoji">🔐</span>
+        <span>Reset Password</span>
+        <ion-icon class="header-icon" name="lock-closed-outline"></ion-icon>
       </h1>
 
       <p *ngIf="mode === 'login'">
@@ -88,27 +92,29 @@
     <!-- 1. LOGIN FORM -->
     <form *ngIf="mode === 'login'" (ngSubmit)="submit()">
 
-      <div class="form-field">
+      <div class="form-field input-icon-wrap">
+        <ion-icon name="mail-outline" class="field-icon"></ion-icon>
         <input
           type="email"
-          placeholder="📧 Email Address"
+          placeholder="Email Address"
           [(ngModel)]="loginEmail"
           name="loginEmail"
           autocomplete="email"
           required />
       </div>
 
-      <div class="form-field password-box">
+      <div class="form-field password-box input-icon-wrap">
+        <ion-icon name="lock-closed-outline" class="field-icon"></ion-icon>
         <input
           [type]="showPassword ? 'text' : 'password'"
-          placeholder="🔒 Password"
+          placeholder="Password"
           [(ngModel)]="loginPassword"
           name="loginPassword"
           autocomplete="current-password"
           required />
-        <span (click)="showPassword = !showPassword" class="pwd-toggle">
-          {{ showPassword ? '🙈' : '👁️' }}
-        </span>
+        <button type="button" (click)="showPassword = !showPassword" class="pwd-toggle" [title]="showPassword ? 'Hide password' : 'Show password'">
+          <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </button>
       </div>
 
       <div class="forgot-link-row">
@@ -116,8 +122,8 @@
       </div>
 
       <button type="submit" [disabled]="loading" class="btn-submit">
-        <span *ngIf="loading">Signing In... ⏳</span>
-        <span *ngIf="!loading">Sign In 🚀</span>
+        <span class="btn-content-inline" *ngIf="loading"><ion-icon name="hourglass-outline"></ion-icon> Signing In...</span>
+        <span class="btn-content-inline" *ngIf="!loading">Sign In <ion-icon name="arrow-forward-outline"></ion-icon></span>
       </button>
 
     </form>
@@ -126,42 +132,47 @@
     <form *ngIf="mode === 'signup' && !otpStep" (ngSubmit)="submit()">
 
       <div class="name-emoji-row">
-        <input
-          type="text"
-          placeholder="👤 Full Name"
-          [(ngModel)]="name"
-          name="name"
-          autocomplete="name"
-          required />
+        <div class="input-icon-wrap flex-1">
+          <ion-icon name="person-outline" class="field-icon"></ion-icon>
+          <input
+            type="text"
+            placeholder="Full Name"
+            [(ngModel)]="name"
+            name="name"
+            autocomplete="name"
+            required />
+        </div>
         <span class="user-emoji-btn" (click)="changeEmoji()" title="Click to change avatar emoji">{{ userEmoji }}</span>
       </div>
 
-      <div class="form-field">
+      <div class="form-field input-icon-wrap">
+        <ion-icon name="mail-outline" class="field-icon"></ion-icon>
         <input
           type="email"
-          placeholder="📧 Email Address"
+          placeholder="Email Address"
           [(ngModel)]="email"
           name="email"
           autocomplete="email"
           required />
       </div>
 
-      <div class="form-field password-box">
+      <div class="form-field password-box input-icon-wrap">
+        <ion-icon name="lock-closed-outline" class="field-icon"></ion-icon>
         <input
           [type]="showPassword ? 'text' : 'password'"
-          placeholder="🔐 Password (min 6 characters)"
+          placeholder="Password (min 6 characters)"
           [(ngModel)]="password"
           name="password"
           autocomplete="new-password"
           required />
-        <span (click)="showPassword = !showPassword" class="pwd-toggle">
-          {{ showPassword ? '🙈' : '👁️' }}
-        </span>
+        <button type="button" (click)="showPassword = !showPassword" class="pwd-toggle" [title]="showPassword ? 'Hide password' : 'Show password'">
+          <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </button>
       </div>
 
       <button type="submit" [disabled]="loading" class="btn-submit">
-        <span *ngIf="loading">Sending Code... ✉️</span>
-        <span *ngIf="!loading">Continue & Send Code ✉️</span>
+        <span class="btn-content-inline" *ngIf="loading"><ion-icon name="hourglass-outline"></ion-icon> Sending Code...</span>
+        <span class="btn-content-inline" *ngIf="!loading">Continue &amp; Send Code <ion-icon name="mail-outline"></ion-icon></span>
       </button>
 
     </form>
@@ -191,8 +202,8 @@
         (click)="verifyAndCompleteSignup()"
         [disabled]="loading || otpCode.length !== 6"
         class="btn-submit btn-verify">
-        <span *ngIf="loading">Verifying Code... ⏳</span>
-        <span *ngIf="!loading">Verify & Create Account 🎉</span>
+        <span class="btn-content-inline" *ngIf="loading"><ion-icon name="hourglass-outline"></ion-icon> Verifying Code...</span>
+        <span class="btn-content-inline" *ngIf="!loading"><ion-icon name="checkmark-circle-outline"></ion-icon> Verify &amp; Create Account</span>
       </button>
 
       <div class="otp-actions-bar">
@@ -201,15 +212,15 @@
           class="btn-resend"
           [disabled]="resendCooldown > 0 || isResending"
           (click)="resendOtpCode()">
-          <span *ngIf="resendCooldown > 0">Resend code in {{ resendCooldown }}s ⏳</span>
+          <span class="btn-content-inline" *ngIf="resendCooldown > 0"><ion-icon name="hourglass-outline"></ion-icon> Resend code in {{ resendCooldown }}s</span>
           <span *ngIf="resendCooldown === 0">
             <span *ngIf="isResending">Sending...</span>
-            <span *ngIf="!isResending">Resend Code 🔄</span>
+            <span class="btn-content-inline" *ngIf="!isResending"><ion-icon name="refresh-outline"></ion-icon> Resend Code</span>
           </span>
         </button>
 
         <button type="button" class="btn-back" (click)="backToEdit()">
-          ← Edit Details
+          <span class="btn-content-inline"><ion-icon name="arrow-back-outline"></ion-icon> Edit Details</span>
         </button>
       </div>
 
@@ -218,10 +229,11 @@
     <!-- 4. FORGOT PASSWORD FORM (Step 1: Request Code) -->
     <form *ngIf="mode === 'forgot' && !forgotOtpStep" (ngSubmit)="requestForgotPasswordOtp()">
 
-      <div class="form-field">
+      <div class="form-field input-icon-wrap">
+        <ion-icon name="mail-outline" class="field-icon"></ion-icon>
         <input
           type="email"
-          placeholder="📧 Enter your account email"
+          placeholder="Enter your account email"
           [(ngModel)]="forgotEmail"
           name="forgotEmail"
           autocomplete="email"
@@ -229,12 +241,14 @@
       </div>
 
       <button type="submit" [disabled]="loading" class="btn-submit">
-        <span *ngIf="loading">Sending Reset Code... ✉️</span>
-        <span *ngIf="!loading">Send Password Reset Code ✉️</span>
+        <span class="btn-content-inline" *ngIf="loading"><ion-icon name="hourglass-outline"></ion-icon> Sending Reset Code...</span>
+        <span class="btn-content-inline" *ngIf="!loading">Send Password Reset Code <ion-icon name="mail-outline"></ion-icon></span>
       </button>
 
       <div class="forgot-back-row">
-        <a class="btn-back-link" (click)="toggleMode('login')">← Back to Sign In</a>
+        <a class="btn-back-link" (click)="toggleMode('login')">
+          <span class="btn-content-inline"><ion-icon name="arrow-back-outline"></ion-icon> Back to Sign In</span>
+        </a>
       </div>
 
     </form>
@@ -258,17 +272,18 @@
         <small class="hint-msg">Code valid for 10 minutes</small>
       </div>
 
-      <div class="form-field password-box">
+      <div class="form-field password-box input-icon-wrap">
+        <ion-icon name="lock-closed-outline" class="field-icon"></ion-icon>
         <input
           [type]="showNewPassword ? 'text' : 'password'"
-          placeholder="🔐 New Password (min 6 characters)"
+          placeholder="New Password (min 6 characters)"
           [(ngModel)]="newPassword"
           name="newPassword"
           autocomplete="new-password"
           required />
-        <span (click)="showNewPassword = !showNewPassword" class="pwd-toggle">
-          {{ showNewPassword ? '🙈' : '👁️' }}
-        </span>
+        <button type="button" (click)="showNewPassword = !showNewPassword" class="pwd-toggle" [title]="showNewPassword ? 'Hide password' : 'Show password'">
+          <ion-icon [name]="showNewPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </button>
       </div>
 
       <button
@@ -276,8 +291,8 @@
         (click)="submitResetPassword()"
         [disabled]="loading || resetOtpCode.length !== 6 || newPassword.length < 6"
         class="btn-submit btn-verify">
-        <span *ngIf="loading">Updating Password... ⏳</span>
-        <span *ngIf="!loading">Set New Password & Sign In ✨</span>
+        <span class="btn-content-inline" *ngIf="loading"><ion-icon name="hourglass-outline"></ion-icon> Updating Password...</span>
+        <span class="btn-content-inline" *ngIf="!loading"><ion-icon name="checkmark-circle-outline"></ion-icon> Set New Password &amp; Sign In</span>
       </button>
 
       <div class="otp-actions-bar">
@@ -286,15 +301,15 @@
           class="btn-resend"
           [disabled]="forgotCooldown > 0 || isResending"
           (click)="resendForgotOtp()">
-          <span *ngIf="forgotCooldown > 0">Resend code in {{ forgotCooldown }}s ⏳</span>
+          <span class="btn-content-inline" *ngIf="forgotCooldown > 0"><ion-icon name="hourglass-outline"></ion-icon> Resend code in {{ forgotCooldown }}s</span>
           <span *ngIf="forgotCooldown === 0">
             <span *ngIf="isResending">Sending...</span>
-            <span *ngIf="!isResending">Resend Code 🔄</span>
+            <span class="btn-content-inline" *ngIf="!isResending"><ion-icon name="refresh-outline"></ion-icon> Resend Code</span>
           </span>
         </button>
 
         <button type="button" class="btn-back" (click)="backToForgotEmail()">
-          ← Edit Email
+          <span class="btn-content-inline"><ion-icon name="arrow-back-outline"></ion-icon> Edit Email</span>
         </button>
       </div>
 

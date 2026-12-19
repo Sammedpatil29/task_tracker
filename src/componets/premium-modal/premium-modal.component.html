@@ -17,7 +17,7 @@
     <div *ngIf="!(premiumService.isAdPlaying$ | async) && !(premiumService.rewardGrantedAlert$ | async)" class="prompt-content">
       <div class="crown-badge-stage">
         <div class="crown-halo"></div>
-        <span class="crown-icon">👑</span>
+        <ion-icon name="ribbon-outline" class="crown-icon"></ion-icon>
       </div>
 
       <!-- Badge Pill -->
@@ -42,14 +42,14 @@
       <!-- MOBILE PERKS LIST (Stacked) -->
       <div class="perks-list" *ngIf="isMobile">
         <div class="perk-item">
-          <span class="perk-icon">⚡</span>
+          <ion-icon name="flash-outline" class="perk-icon"></ion-icon>
           <div class="perk-info">
             <strong>24-Hour Premium Access</strong>
             <span>Enjoy uninterrupted tracking across habits, timer &amp; diet</span>
           </div>
         </div>
         <div class="perk-item">
-          <span class="perk-icon">🔥</span>
+          <ion-icon name="flame-outline" class="perk-icon"></ion-icon>
           <div class="perk-info">
             <strong>Habit Streaks &amp; Matrix View</strong>
             <span>Never break your consistency chain</span>
@@ -82,12 +82,19 @@
           class="btn-watch-ad"
           [disabled]="(admobService.isAdLoading$ | async) || (premiumService.isClaimingReward$ | async)"
           (click)="watchAd()">
-          <span *ngIf="!(admobService.isAdLoading$ | async)">Watch Ad to Unlock (1 Day Free) 🎬</span>
-          <span *ngIf="(admobService.isAdLoading$ | async)">Preparing Sponsor Video... ⏳</span>
+          <span class="btn-icon-inline" *ngIf="!(admobService.isAdLoading$ | async)">
+            <ion-icon name="videocam-outline"></ion-icon>
+            <span>Watch Ad to Unlock (1 Day Free)</span>
+          </span>
+          <span class="btn-icon-inline" *ngIf="(admobService.isAdLoading$ | async)">
+            <ion-icon name="hourglass-outline"></ion-icon>
+            <span>Preparing Sponsor Video...</span>
+          </span>
         </button>
 
         <p class="lock-notice">
-          🔒 <span>Daily ad required to proceed into app</span>
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <span>Daily ad required to proceed into app</span>
         </p>
       </ng-container>
 
@@ -101,12 +108,12 @@
             rel="noopener noreferrer"
             class="desktop-grid-card btn-desktop-playstore"
             title="Open Google Play Store">
-            <span class="grid-card-icon">📲</span>
+            <ion-icon name="phone-portrait-outline" class="grid-card-icon"></ion-icon>
             <div class="grid-card-info">
               <strong>Get on Google Play</strong>
               <span>View ad on mobile app</span>
             </div>
-            <span class="btn-arrow">↗</span>
+            <ion-icon name="open-outline" class="btn-arrow"></ion-icon>
           </a>
 
           <!-- Subscribe Button -->
@@ -115,7 +122,7 @@
             class="desktop-grid-card btn-desktop-subscribe"
             (click)="onSubscribe()"
             title="Subscribe to Premium">
-            <span class="grid-card-icon">👑</span>
+            <ion-icon name="ribbon-outline" class="grid-card-icon"></ion-icon>
             <div class="grid-card-info">
               <strong>Subscribe (No Ads)</strong>
               <span>Don't want to watch ads?</span>
@@ -135,7 +142,7 @@
           [disabled]="isCheckingAccess"
           (click)="checkAccess()"
           title="Check if 24h pass was unlocked on mobile">
-          <span class="check-icon" [class.spin-anim]="isCheckingAccess">🔄</span>
+          <ion-icon name="refresh-outline" class="check-icon" [class.spin-anim]="isCheckingAccess"></ion-icon>
           <span>{{ isCheckingAccess ? 'Checking Access...' : 'Already watched on mobile? Check Access' }}</span>
         </button>
       </div>
@@ -145,7 +152,10 @@
     <div *ngIf="(premiumService.isAdPlaying$ | async)" class="video-player-stage">
       <div class="ad-video-screen">
         <div class="video-ambient-mesh"></div>
-        <div class="ad-sponsor-label">📺 Sponsor Video</div>
+        <div class="ad-sponsor-label">
+          <ion-icon name="tv-outline"></ion-icon>
+          <span>Sponsor Video</span>
+        </div>
 
         <div class="countdown-circle">
           <div class="countdown-number">{{ premiumService.adCountdown$ | async }}s</div>
@@ -153,7 +163,7 @@
         </div>
 
         <div class="ad-mock-brand">
-          <span class="brand-sparkle">✨</span>
+          <ion-icon name="sparkles-outline" class="brand-sparkle"></ion-icon>
           <h3>Discipline Tracker Pro</h3>
           <p>Master Your Focus &amp; Build Unstoppable Momentum</p>
         </div>
@@ -171,13 +181,14 @@
 
     <!-- STATE 3: REWARD GRANTED CELEBRATION -->
     <div *ngIf="(premiumService.rewardGrantedAlert$ | async)" class="reward-celebration-stage">
-      <div class="celebration-badge">🎉</div>
+      <div class="celebration-badge"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
       <h2 class="celebration-title">1-Day Premium Unlocked!</h2>
       <p class="celebration-subtitle">
         You have earned <strong>24 hours of full access</strong>. Enjoy mastering your discipline today!
       </p>
       <div class="unlock-checkmark">
-        <span>✓ Full Access Granted</span>
+        <ion-icon name="checkmark-outline"></ion-icon>
+        <span>Full Access Granted</span>
       </div>
     </div>
 

@@ -59,6 +59,44 @@
   color: var(--accent-primary);
 }
 
+.header-icon {
+  font-size: 24px;
+  color: var(--accent-primary);
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-wrap.flex-1 {
+  flex: 1;
+}
+
+.field-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input-icon-wrap input {
+  padding-left: 42px;
+}
+
+.btn-content-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
 /* Emoji animation */
 .emoji {
   display: inline-block;
@@ -105,12 +143,23 @@ input:focus {
 
 .pwd-toggle {
   position: absolute;
-  right: 14px;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
-  font-size: 18px;
+  font-size: 19px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   user-select: none;
+}
+
+.pwd-toggle:hover {
+  color: var(--text-primary);
 }
 
 /* Name and Avatar Emoji Row */
@@ -492,6 +541,7 @@ input:focus {
     margin-bottom: 12px;
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
@@ -558,6 +608,9 @@ input:focus {
     font-weight: 600;
     padding: 4px 11px;
     border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: var(--text-secondary);

@@ -182,7 +182,7 @@ export class PremiumService {
       const result = await this.admobService.showRewardedAd();
       if (result.success && result.rewarded) {
         await this.grantReward();
-      } else {
+      } else if (!result.dismissed) {
         // Native ad couldn't load or failed; fall back to interactive web simulation player
         this.startInteractiveAdSimulation();
       }
@@ -190,6 +190,54 @@ export class PremiumService {
       // Web browser flow: interactive countdown player
       this.startInteractiveAdSimulation();
     }
+  }
+
+  /**
+   * Watch a rewarded ad solely to support the app (mobile app only, after premium activation).
+   * Intentionally does NOT extend premiumUntil or call the reward claim endpoint.
+   */
+  public async watchSupportAd(): Promise<{ completed: boolean; dismissed?: boolean; message: string }> {
+    if (!this.admobService.isNative()) {
+      return {
+        completed: false,
+        message: 'Support ads are only available in the mobile app.'
+      };
+    }
+
+    if (!this.isPremium$.value) {
+      return {
+        completed: false,
+        message: 'Activate your daily premium pass first.'
+      };
+    }
+
+    if (this.isAdPlaying$.value || this.isClaimingReward$.value) {
+      return {
+        completed: false,
+        message: 'Please wait for the current ad action to complete.'
+      };
+    }
+
+    const result = await this.admobService.showRewardedAd();
+    if (result.success && result.rewarded) {
+      return {
+        completed: true,
+        message: 'Thank you for supporting Discipline Tracker! Your premium time remains unchanged.'
+      };
+    }
+
+    if (result.dismissed) {
+      return {
+        completed: false,
+        dismissed: true,
+        message: 'Ad closed before completion. Thank you anyway!'
+      };
+    }
+
+    return {
+      completed: false,
+      message: 'Reward ad is unavailable right now. Please try again shortly.'
+    };
   }
 
   /**

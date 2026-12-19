@@ -718,13 +718,71 @@
   }
 
   .kpi-grid {
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important;
-    gap: 8px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 10px !important;
+    padding: 2px 0 6px !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .kpi-grid::-webkit-scrollbar {
+    display: none;
   }
 
   .kpi-card {
-    padding: 10px 12px !important;
-    border-radius: 12px !important;
-    gap: 4px !important;
+    flex: 0 0 46% !important;
+    min-width: 148px;
+    max-width: 200px;
+    scroll-snap-align: start;
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    gap: 6px !important;
   }
+
+  .heatmap-card {
+    display: none !important;
+  }
+}
+
+.title-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label-with-icon,
+.btn-icon-label,
+.task-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.icon-amber {
+  color: #f59e0b;
+}
+
+.icon-sky {
+  color: #38bdf8;
+}
+
+.today-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.btn-delete-habit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }

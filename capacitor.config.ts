@@ -8,6 +8,11 @@ const config: CapacitorConfig = {
     androidScheme: 'https'
   },
   plugins: {
+    SystemBars: {
+      insetsHandling: 'css',
+      initialViewportFitValueHint: 'cover',
+      style: 'DARK'
+    },
     OtaKit: {
       appId: 'com.discipline.tasktracker',
       cdnUrl: 'https://discipline-tracker-backend-xckgge-ddd24d-203-57-85-153.sslip.io/ota',

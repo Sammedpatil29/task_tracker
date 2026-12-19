@@ -2,6 +2,7 @@ import { Component, EventEmitter, OnInit, OnDestroy, Output, CUSTOM_ELEMENTS_SCH
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { IonIcon } from '@ionic/angular';
 import { TaskTrackerService } from '../../services/task-tracker.service';
 import { ModalService } from '../../services/modal.service';
 import { ThemeService } from '../../services/theme.service';
@@ -10,22 +11,28 @@ import { register } from 'swiper/element/bundle';
 
 register();
 
+export interface OnboardingSlideChip {
+  icon: string;
+  label: string;
+}
+
 export interface OnboardingSlide {
   badge: string;
+  badgeIcon: string;
   badgeBg: string;
   badgeColor: string;
   icon: string;
   title: string;
   highlight: string;
   subtitle: string;
-  chips: string[];
+  chips: OnboardingSlideChip[];
 }
 
 @Component({
   selector: 'app-login',
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [FormsModule, CommonModule, ModalComponent],
+  imports: [FormsModule, CommonModule, IonIcon, ModalComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
@@ -35,44 +42,64 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   onboardingSlides: OnboardingSlide[] = [
     {
-      badge: '🔥 HABITS & DISCIPLINE',
+      badge: 'HABITS & DISCIPLINE',
+      badgeIcon: 'flame-outline',
       badgeBg: 'rgba(16, 185, 129, 0.15)',
       badgeColor: '#10b981',
-      icon: '🔥',
+      icon: 'flame-outline',
       title: 'Master Your Habits,',
       highlight: 'Build Daily Streaks',
       subtitle: 'Track unbroken daily consistency, check off non-negotiables, and unlock consistency badges.',
-      chips: ['⚡ Daily Streaks', '🎯 Matrix View', '🏆 Achievements']
+      chips: [
+        { icon: 'flash-outline', label: 'Daily Streaks' },
+        { icon: 'locate-outline', label: 'Matrix View' },
+        { icon: 'trophy-outline', label: 'Achievements' }
+      ]
     },
     {
-      badge: '⏱️ 24H PRODUCTIVITY',
+      badge: '24H PRODUCTIVITY',
+      badgeIcon: 'timer-outline',
       badgeBg: 'rgba(59, 130, 246, 0.15)',
       badgeColor: '#3b82f6',
-      icon: '⏱️',
+      icon: 'timer-outline',
       title: 'Take Back Your Time,',
       highlight: 'Work vs Recovery',
       subtitle: 'Log time intervals, categorize deep focus sessions, and balance your 24-hour day.',
-      chips: ['⏱️ Interval Logger', '📊 24h Breakdown', '🧠 Deep Focus']
+      chips: [
+        { icon: 'stopwatch-outline', label: 'Interval Logger' },
+        { icon: 'analytics-outline', label: '24h Breakdown' },
+        { icon: 'hardware-chip-outline', label: 'Deep Focus' }
+      ]
     },
     {
-      badge: '🥗 DIET & HYDRATION',
+      badge: 'DIET & HYDRATION',
+      badgeIcon: 'nutrition-outline',
       badgeBg: 'rgba(245, 158, 11, 0.15)',
       badgeColor: '#f59e0b',
-      icon: '🥗',
+      icon: 'nutrition-outline',
       title: 'Fuel Peak Performance,',
       highlight: 'Calories & Hydration',
       subtitle: 'Precision calorie and macro tracking with customizable hydration interval alerts.',
-      chips: ['🥗 Macro Targets', '💧 Water Reminders', '⚡ Energy Tracking']
+      chips: [
+        { icon: 'nutrition-outline', label: 'Macro Targets' },
+        { icon: 'water-outline', label: 'Water Reminders' },
+        { icon: 'flash-outline', label: 'Energy Tracking' }
+      ]
     },
     {
-      badge: '📈 UNIFIED ANALYTICS',
+      badge: 'UNIFIED ANALYTICS',
+      badgeIcon: 'trending-up-outline',
       badgeBg: 'rgba(139, 92, 246, 0.15)',
       badgeColor: '#a855f7',
-      icon: '📈',
+      icon: 'trending-up-outline',
       title: 'Complete Growth Insights,',
       highlight: 'All in One Place',
       subtitle: 'Gain clarity into your progress with comprehensive cross-discipline performance metrics.',
-      chips: ['📊 Consistency Matrix', '🌱 Growth Metrics', '🔒 100% Private']
+      chips: [
+        { icon: 'analytics-outline', label: 'Consistency Matrix' },
+        { icon: 'leaf-outline', label: 'Growth Metrics' },
+        { icon: 'lock-closed-outline', label: '100% Private' }
+      ]
     }
   ];
 
@@ -105,9 +132,19 @@ export class LoginComponent implements OnInit, OnDestroy {
   loading = false;
   isResending = false;
 
-  emoji = '✨';
+  emoji = 'sparkles-outline';
 
-  private emojis = ['🔥', '🚀', '😎', '💪', '✨', '🧠', '🎯', '⚡', '👑', '🌱', '🏆'];
+  private emojis = [
+    'flame-outline',
+    'rocket-outline',
+    'sparkles-outline',
+    'hardware-chip-outline',
+    'locate-outline',
+    'flash-outline',
+    'ribbon-outline',
+    'leaf-outline',
+    'trophy-outline'
+  ];
   private emojisSignup = [
     '😀', '😃', '😄', '😁', '😊', '🙂', '😉', '😌', '😍', '😘',
     '😎', '🤓', '😇', '🤗', '😏', '😋', '🤩', '🥳', '😺',
@@ -264,7 +301,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       next: () => {
         this.isResending = false;
         this.startCooldown(45);
-        this.modalService.alert('Code Sent! 📬', `A fresh 6-digit verification code has been dispatched to ${this.email}.`);
+        this.modalService.alert('Code Sent', `A fresh 6-digit verification code has been dispatched to ${this.email}.`);
       },
       error: (err: any) => {
         this.isResending = false;
@@ -338,7 +375,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       next: () => {
         this.isResending = false;
         this.startForgotCooldown(45);
-        this.modalService.alert('Reset Code Sent! 🔐', `A new password reset code has been emailed to ${this.forgotEmail}.`);
+        this.modalService.alert('Reset Code Sent', `A new password reset code has been emailed to ${this.forgotEmail}.`);
       },
       error: (err: any) => {
         this.isResending = false;
@@ -370,7 +407,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       next: (res: any) => {
         this.loading = false;
         this.modalService.alert(
-          'Password Reset Successful! 🎉',
+          'Password Reset Successful',
           'Your password has been securely updated. You can now sign in with your new password.'
         );
         this.loginEmail = this.forgotEmail.trim();

@@ -1,13 +1,15 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { Capacitor } from '@capacitor/core';
+import { IonIcon } from '@ionic/angular';
 import { TaskTrackerService } from '../../services/task-tracker.service';
 import { ModalService } from '../../services/modal.service';
 import { ModalComponent } from '../modal/modal.component';
 import { HydrationService } from '../../services/hydration.service';
 import { ThemeService } from '../../services/theme.service';
 import { PremiumService } from '../../services/premium.service';
+import { AdmobService } from '../../services/admob.service';
 import { PremiumModalComponent } from '../premium-modal/premium-modal.component';
 
 export interface TrackOption {
@@ -21,7 +23,7 @@ export interface TrackOption {
 
 @Component({
   selector: 'app-layout',
-  imports: [CommonModule, RouterModule, ModalComponent, PremiumModalComponent],
+  imports: [CommonModule, RouterModule, IonIcon, ModalComponent, PremiumModalComponent],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'
 })
@@ -34,16 +36,25 @@ export class LayoutComponent implements OnInit, OnDestroy {
   isNativeApp: boolean = Capacitor.isNativePlatform();
   playStoreUrl: string = 'https://play.google.com/store/apps/details?id=com.discipline.tasktracker';
 
+  // Desktop/Web collapsible sidebar state
+  isSidebarCollapsed: boolean = false;
+
   // 3-Method Tracking Prompt Popup
   showTrackPrompt: boolean = false;
   private lastActiveUpdate: number = 0;
+
+  // Active Premium Time Popup
+  showPremiumStatusModal: boolean = false;
+  isSupportAdLoading: boolean = false;
+  supportAdFeedback: string = '';
+  supportAdFeedbackType: 'success' | 'info' | null = null;
 
   trackOptions: TrackOption[] = [
     {
       id: 'discipline',
       title: 'Habits',
       badge: 'Streaks',
-      icon: '📈',
+      icon: 'trending-up-outline',
       color: '#10b981',
       path: '/home'
     },
@@ -51,7 +62,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
       id: 'productivity',
       title: 'Productivity',
       badge: 'Time',
-      icon: '⏱️',
+      icon: 'timer-outline',
       color: '#3b82f6',
       path: '/productivity'
     },
@@ -59,7 +70,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
       id: 'diet',
       title: 'Meals',
       badge: 'Diet',
-      icon: '🥗',
+      icon: 'nutrition-outline',
       color: '#f59e0b',
       path: '/diet'
     },
@@ -67,18 +78,18 @@ export class LayoutComponent implements OnInit, OnDestroy {
       id: 'analytics',
       title: 'Analytics',
       badge: 'Insights',
-      icon: '📊',
+      icon: 'analytics-outline',
       color: '#8b5cf6',
       path: '/analytics'
     }
   ];
 
   navItems = [
-    { label: 'Analytics & Insights', path: '/analytics', icon: '📊' },
-    { label: 'Productivity Tracker', path: '/productivity', icon: '⏱️' },
-    { label: 'Diet Tracker', path: '/diet', icon: '🥗' },
-    { label: 'Discipline Tracker', path: '/home', icon: '📈' },
-    { label: 'Settings & Profile', path: '/settings', icon: '⚙️' }
+    { label: 'Analytics & Insights', shortLabel: 'Analytics', path: '/analytics', icon: 'analytics-outline' },
+    { label: 'Discipline Tracker', shortLabel: 'Habits', path: '/home', icon: 'trending-up-outline' },
+    { label: 'Diet Tracker', shortLabel: 'Diet', path: '/diet', icon: 'nutrition-outline' },
+    { label: 'Productivity Tracker', shortLabel: 'Time', path: '/productivity', icon: 'timer-outline' },
+    { label: 'Settings & Profile', shortLabel: 'Settings', path: '/settings', icon: 'settings-outline' }
   ];
 
   constructor(
@@ -87,37 +98,82 @@ export class LayoutComponent implements OnInit, OnDestroy {
     private modalService: ModalService,
     public hydrationService: HydrationService,
     public themeService: ThemeService,
-    public premiumService: PremiumService
+    public premiumService: PremiumService,
+    public admobService: AdmobService,
+    private ngZone: NgZone
   ) {}
 
   toggleTheme() {
     this.themeService.toggleTheme();
   }
 
-  async onPremiumBadgeClick() {
+  toggleSidebar() {
+    this.isSidebarCollapsed = !this.isSidebarCollapsed;
+    try {
+      localStorage.setItem('discipline_sidebar_collapsed', String(this.isSidebarCollapsed));
+    } catch {}
+  }
+
+  get premiumExpiryFormatted(): string {
+    const expiry = this.premiumService.premiumUntil$.value;
+    if (!expiry) return '';
+    const d = new Date(expiry);
+    const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const dateStr = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+    return `Active until ${dateStr} at ${timeStr}.`;
+  }
+
+  onPremiumBadgeClick() {
     this.premiumService.evaluateStatus();
 
     if (this.premiumService.isPremium$.value) {
-      const remaining = this.premiumService.remainingFormatted$.value;
-      const expiry = this.premiumService.premiumUntil$.value;
-      let timeDetails = '';
-      if (expiry) {
-        const d = new Date(expiry);
-        const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const dateStr = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-        timeDetails = `Active until ${dateStr} at ${timeStr}.`;
-      }
-
-      await this.modalService.alert(
-        '👑 Premium Access Active',
-        `Time Remaining: ${remaining}\n${timeDetails}\n\nYour 24-hour daily pass is active! All streaks, matrix cards, productivity intervals, and nutrition tracking features are fully unlocked.`
-      );
+      this.supportAdFeedback = '';
+      this.supportAdFeedbackType = null;
+      this.showPremiumStatusModal = true;
     } else {
       this.premiumService.openAdModal();
     }
   }
 
+  closePremiumStatusModal() {
+    if (this.isSupportAdLoading) return;
+    this.showPremiumStatusModal = false;
+    this.supportAdFeedback = '';
+    this.supportAdFeedbackType = null;
+  }
+
+  async onWatchSupportAd() {
+    if (!this.isNativeApp || !this.premiumService.isPremium$.value || this.isSupportAdLoading) {
+      return;
+    }
+
+    this.isSupportAdLoading = true;
+    this.supportAdFeedback = '';
+    this.supportAdFeedbackType = null;
+
+    try {
+      const result = await this.premiumService.watchSupportAd();
+      this.ngZone.run(() => {
+        this.supportAdFeedback = result.message;
+        this.supportAdFeedbackType = result.completed ? 'success' : 'info';
+      });
+    } catch {
+      this.ngZone.run(() => {
+        this.supportAdFeedback = 'Reward ad is unavailable right now. Please try again shortly.';
+        this.supportAdFeedbackType = 'info';
+      });
+    } finally {
+      this.ngZone.run(() => {
+        this.isSupportAdLoading = false;
+      });
+    }
+  }
+
   ngOnInit() {
+    try {
+      this.isSidebarCollapsed = localStorage.getItem('discipline_sidebar_collapsed') === 'true';
+    } catch {}
+
     const token = this.tracker.getToken();
     if (!token) {
       this.router.navigate(['/login']);
@@ -237,8 +293,12 @@ export class LayoutComponent implements OnInit, OnDestroy {
 
   private onKeydown = (e: KeyboardEvent) => {
     this.onUserActivity();
-    if (e.key === 'Escape' && this.showTrackPrompt) {
-      this.closeTrackPrompt();
+    if (e.key === 'Escape') {
+      if (this.showPremiumStatusModal) {
+        this.closePremiumStatusModal();
+      } else if (this.showTrackPrompt) {
+        this.closeTrackPrompt();
+      }
     }
   };
 
@@ -266,7 +326,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
 
   async logout() {
     const confirmed = await this.modalService.confirm(
-      'Sign Out 🚪',
+      'Sign Out',
       'Are you sure you want to log out of your Discipline Tracker session?',
       'Logout',
       true

@@ -4,7 +4,9 @@
     <!-- Modal Header -->
     <div class="modal-header">
       <h3 class="modal-title">{{ modalService.config.title }}</h3>
-      <button class="modal-close-btn" (click)="modalService.handleCancel()" title="Close">✕</button>
+      <button class="modal-close-btn" (click)="modalService.handleCancel()" title="Close">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
     </div>
 
     <!-- Modal Body -->

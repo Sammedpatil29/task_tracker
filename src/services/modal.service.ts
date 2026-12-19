@@ -53,7 +53,7 @@ export class ModalService {
     return new Promise((resolve) => {
       this.config = {
         type: 'add-task',
-        title: '➕ Add New Habit',
+        title: 'Add New Habit',
         message: 'Create a habit and commit to your weekly target.',
         taskName: '',
         taskTarget: 3,

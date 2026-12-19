@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Capacitor } from '@capacitor/core';
+import { IonIcon } from '@ionic/angular';
 import { PremiumService } from '../../services/premium.service';
 import { AdmobService } from '../../services/admob.service';
 
 @Component({
   selector: 'app-premium-modal',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IonIcon],
   templateUrl: './premium-modal.component.html',
   styleUrl: './premium-modal.component.css'
 })

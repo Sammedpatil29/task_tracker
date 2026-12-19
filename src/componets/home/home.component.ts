@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { IonIcon } from '@ionic/angular';
 import { TaskTrackerService } from '../../services/task-tracker.service';
 import { ModalService } from '../../services/modal.service';
 import { HydrationService } from '../../services/hydration.service';
@@ -9,7 +10,7 @@ import { LoaderComponent } from '../loader/loader.component';
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule, CommonModule, LoaderComponent, RouterModule],
+  imports: [FormsModule, CommonModule, IonIcon, LoaderComponent, RouterModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -131,7 +132,7 @@ export class HomeComponent implements OnInit {
     if (!task?.id) return;
 
     const confirmed = await this.modalService.confirm(
-      'Delete Habit 🗑️',
+      'Delete Habit',
       `Are you sure you want to delete "${task.name}"? All logged completions will be permanently removed.`,
       'Delete Habit',
       true
@@ -446,7 +447,7 @@ export class HomeComponent implements OnInit {
 
   async logout() {
     const confirmed = await this.modalService.confirm(
-      'Sign Out 🚪',
+      'Sign Out',
       'Are you sure you want to log out of your Discipline Tracker session?',
       'Logout',
       true

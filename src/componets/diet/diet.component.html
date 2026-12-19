@@ -3,13 +3,12 @@
   <!-- ===== HEADER ===== -->
   <div class="diet-header">
     <div class="diet-title-group">
-      <h2>🥗 Diet Tracker</h2>
-      <p>Track daily nutrition, log meals, and hit your macro goals</p>
+      <h2 class="title-with-icon"><ion-icon name="nutrition-outline"></ion-icon> Diet Tracker</h2>
     </div>
     <div class="diet-header-actions">
       <!-- Water Tracker (Left of Date) -->
       <div class="water-tracker-widget" [class.water-goal-met]="waterIntake >= (goal.waterMl || 2500)">
-        <div class="water-icon-wrap" title="Daily Water Intake">💧</div>
+        <div class="water-icon-wrap" title="Daily Water Intake"><ion-icon name="water-outline"></ion-icon></div>
         <div class="water-info">
           <div class="water-amount">
             <strong>{{ waterIntake }}</strong>
@@ -28,18 +27,26 @@
 
       <!-- Date Navigator -->
       <div class="date-nav">
-        <button class="date-nav-btn" (click)="prevDay()">‹</button>
+        <button class="date-nav-btn" (click)="prevDay()" title="Previous Day">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </button>
         <div class="date-nav-center">
           <span class="date-nav-label" [class.today-label]="isToday()">{{ formattedCurrentDate }}</span>
           <span class="date-nav-sub">{{ currentDateStr }}</span>
         </div>
-        <button class="date-nav-btn" (click)="nextDay()" [disabled]="isToday()">›</button>
+        <button class="date-nav-btn" (click)="nextDay()" [disabled]="isToday()" title="Next Day">
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </button>
       </div>
       <div class="diet-action-btns">
         <a routerLink="/analytics" [queryParams]="{ tab: 'diet' }" class="btn-analytics-link" title="View Nutrition & Diet Analytics">
-          📊 View Analytics ➔
+          <ion-icon name="analytics-outline"></ion-icon>
+          <span>Analytics</span>
+          <ion-icon name="arrow-forward-outline"></ion-icon>
         </a>
-        <button type="button" class="btn-goal" (click)="openGoalModal()">⚙️ Edit Goals</button>
+        <button type="button" class="btn-goal" (click)="openGoalModal()">
+          <span class="btn-icon-label"><ion-icon name="settings-outline"></ion-icon> Edit Goals</span>
+        </button>
       </div>
     </div>
   </div>
@@ -155,11 +162,11 @@
     <!-- ===== MEAL LOG SECTION ===== -->
     <div class="meal-section">
       <div class="meal-section-head">
-        <h3>🍽️ Meals Logged <span class="meal-count-badge">{{ mealLogs.length }}</span></h3>
+        <h3 class="title-with-icon"><ion-icon name="restaurant-outline"></ion-icon> Meals Logged <span class="meal-count-badge">{{ mealLogs.length }}</span></h3>
         <div class="meal-add-btns">
           @for (type of mealTypes; track type) {
             <button type="button" class="btn-add-type" (click)="openAddMeal(type)">
-              {{ mealTypeIcons[type] }} {{ type }}
+              <span class="btn-icon-label"><ion-icon [name]="mealTypeIcons[type]"></ion-icon> {{ type }}</span>
             </button>
           }
           <button type="button" class="btn-add-meal" (click)="openAddMeal()">+ Add Meal</button>
@@ -169,7 +176,7 @@
       <!-- Empty state -->
       @if (mealLogs.length === 0) {
         <div class="empty-meals">
-          <div class="empty-meal-icon">🥦</div>
+          <div class="empty-meal-icon"><ion-icon name="leaf-outline"></ion-icon></div>
           <p>No meals logged for {{ formattedCurrentDate }}</p>
           <span>Use the buttons above to log your first meal</span>
           <button type="button" class="btn-add-meal-empty" (click)="openAddMeal()">+ Log First Meal</button>
@@ -180,7 +187,7 @@
         @for (type of getUsedMealTypes(); track type) {
           <div class="meal-type-group">
             <div class="meal-type-head">
-              <span class="meal-type-icon">{{ mealTypeIcons[type] }}</span>
+              <span class="meal-type-icon"><ion-icon [name]="mealTypeIcons[type]"></ion-icon></span>
               <span class="meal-type-name">{{ type }}</span>
               <span class="meal-type-kcal">{{ getTypeCalories(type) | number:'1.0-0' }} kcal</span>
               <button type="button" class="btn-add-type-inline" (click)="openAddMeal(type)">+ Add</button>
@@ -192,19 +199,19 @@
                   <div class="meal-card-main">
                     <div class="meal-card-name">{{ meal.name }}</div>
                     <div class="meal-card-macros">
-                      <span class="mc-cal">🔥 {{ meal.calories | number:'1.0-0' }} kcal</span>
+                      <span class="mc-cal inline-icon-gap"><ion-icon name="flame-outline"></ion-icon> {{ meal.calories | number:'1.0-0' }} kcal</span>
                       @if (meal.proteinG) { <span class="mc-p">P: {{ meal.proteinG }}g</span> }
                       @if (meal.carbsG) { <span class="mc-c">C: {{ meal.carbsG }}g</span> }
                       @if (meal.fatG) { <span class="mc-f">F: {{ meal.fatG }}g</span> }
                       @if (meal.fiberG) { <span class="mc-fi">Fi: {{ meal.fiberG }}g</span> }
                     </div>
                     @if (meal.notes) {
-                      <div class="meal-card-notes">📝 {{ meal.notes }}</div>
+                      <div class="meal-card-notes inline-icon-gap"><ion-icon name="document-text-outline"></ion-icon> {{ meal.notes }}</div>
                     }
                   </div>
                   <div class="meal-card-actions">
-                    <button class="btn-edit-meal" (click)="openEditMeal(meal)">✏️</button>
-                    <button class="btn-delete-meal" (click)="deleteMeal(meal.id!)">🗑️</button>
+                    <button class="btn-edit-meal" (click)="openEditMeal(meal)" title="Edit Meal"><ion-icon name="create-outline"></ion-icon></button>
+                    <button class="btn-delete-meal" (click)="deleteMeal(meal.id!)" title="Delete Meal"><ion-icon name="trash-outline"></ion-icon></button>
                   </div>
                 </div>
               }
@@ -216,7 +223,7 @@
         @if (getUncategorizedMeals().length > 0) {
           <div class="meal-type-group uncategorized-group">
             <div class="meal-type-head uncategorized-head">
-              <span class="meal-type-icon">🍽️</span>
+              <span class="meal-type-icon"><ion-icon name="restaurant-outline"></ion-icon></span>
               <span class="meal-type-name">
                 Other / Uncategorized
                 <span class="uncategorized-badge">Unselected Category</span>
@@ -231,19 +238,19 @@
                   <div class="meal-card-main">
                     <div class="meal-card-name">{{ meal.name }}</div>
                     <div class="meal-card-macros">
-                      <span class="mc-cal">🔥 {{ meal.calories | number:'1.0-0' }} kcal</span>
+                      <span class="mc-cal inline-icon-gap"><ion-icon name="flame-outline"></ion-icon> {{ meal.calories | number:'1.0-0' }} kcal</span>
                       @if (meal.proteinG) { <span class="mc-p">P: {{ meal.proteinG }}g</span> }
                       @if (meal.carbsG) { <span class="mc-c">C: {{ meal.carbsG }}g</span> }
                       @if (meal.fatG) { <span class="mc-f">F: {{ meal.fatG }}g</span> }
                       @if (meal.fiberG) { <span class="mc-fi">Fi: {{ meal.fiberG }}g</span> }
                     </div>
                     @if (meal.notes) {
-                      <div class="meal-card-notes">📝 {{ meal.notes }}</div>
+                      <div class="meal-card-notes inline-icon-gap"><ion-icon name="document-text-outline"></ion-icon> {{ meal.notes }}</div>
                     }
                   </div>
                   <div class="meal-card-actions">
-                    <button class="btn-edit-meal" (click)="openEditMeal(meal)" title="Edit Meal">✏️</button>
-                    <button class="btn-delete-meal" (click)="deleteMeal(meal.id!)" title="Delete Meal">🗑️</button>
+                    <button class="btn-edit-meal" (click)="openEditMeal(meal)" title="Edit Meal"><ion-icon name="create-outline"></ion-icon></button>
+                    <button class="btn-delete-meal" (click)="deleteMeal(meal.id!)" title="Delete Meal"><ion-icon name="trash-outline"></ion-icon></button>
                   </div>
                 </div>
               }
@@ -256,7 +263,7 @@
           @for (type of mealTypes; track type) {
             @if (getMealsByType(type).length === 0) {
               <button type="button" class="btn-quick-add" (click)="openAddMeal(type)">
-                {{ mealTypeIcons[type] }} Add {{ type }}
+                <span class="btn-icon-label"><ion-icon [name]="mealTypeIcons[type]"></ion-icon> Add {{ type }}</span>
               </button>
             }
           }
@@ -273,8 +280,8 @@
     <div class="modal-backdrop" (click)="closeGoalModal()"></div>
     <div class="modal-panel">
       <div class="modal-header">
-        <h3>⚙️ Set Daily Nutrition Goals</h3>
-        <button class="modal-close" (click)="closeGoalModal()">✕</button>
+        <h3 class="title-with-icon"><ion-icon name="settings-outline"></ion-icon> Set Daily Nutrition Goals</h3>
+        <button class="modal-close" (click)="closeGoalModal()" title="Close"><ion-icon name="close-outline"></ion-icon></button>
       </div>
 
       <div class="modal-body">
@@ -288,7 +295,7 @@
             <span class="input-unit">kcal</span>
           </div>
           <button type="button" class="btn-auto-calc" (click)="autoCalcMacros()">
-            ✨ Auto-calculate macros (30/40/30 split)
+            <span class="btn-icon-label"><ion-icon name="sparkles-outline"></ion-icon> Auto-calculate macros (30/40/30 split)</span>
           </button>
         </div>
 
@@ -297,7 +304,7 @@
         <!-- Macros Grid -->
         <div class="macro-form-grid">
           <div class="macro-form-item">
-            <label>🟢 Protein (g)</label>
+            <label class="inline-icon-gap"><span class="macro-dot dot-protein"></span> Protein (g)</label>
             <div class="macro-input-row">
               <input type="number" class="input-macro" [(ngModel)]="goalDraft.proteinG" min="0" max="500">
               <span class="input-unit">g</span>
@@ -306,7 +313,7 @@
           </div>
 
           <div class="macro-form-item">
-            <label>🔵 Carbs (g)</label>
+            <label class="inline-icon-gap"><span class="macro-dot dot-carbs"></span> Carbs (g)</label>
             <div class="macro-input-row">
               <input type="number" class="input-macro" [(ngModel)]="goalDraft.carbsG" min="0" max="800">
               <span class="input-unit">g</span>
@@ -315,7 +322,7 @@
           </div>
 
           <div class="macro-form-item">
-            <label>🔴 Fat (g)</label>
+            <label class="inline-icon-gap"><span class="macro-dot dot-fat"></span> Fat (g)</label>
             <div class="macro-input-row">
               <input type="number" class="input-macro" [(ngModel)]="goalDraft.fatG" min="0" max="400">
               <span class="input-unit">g</span>
@@ -324,7 +331,7 @@
           </div>
 
           <div class="macro-form-item">
-            <label>🟣 Fiber (g)</label>
+            <label class="inline-icon-gap"><span class="macro-dot dot-fiber"></span> Fiber (g)</label>
             <div class="macro-input-row">
               <input type="number" class="input-macro" [(ngModel)]="goalDraft.fiberG" min="0" max="100">
               <span class="input-unit">g</span>
@@ -333,7 +340,7 @@
           </div>
 
           <div class="macro-form-item">
-            <label>💧 Water (ml)</label>
+            <label class="inline-icon-gap"><ion-icon name="water-outline" class="icon-sky"></ion-icon> Water (ml)</label>
             <div class="macro-input-row">
               <input type="number" class="input-macro" [(ngModel)]="goalDraft.waterMl" min="500" max="6000">
               <span class="input-unit">ml</span>
@@ -349,8 +356,9 @@
         </div>
 
         @if (goalSaveMsg) {
-          <div class="goal-save-msg" [class.success]="goalSaveMsg.includes('✅')" [class.error]="goalSaveMsg.includes('❌') || goalSaveMsg.includes('⚠️')">
-            {{ goalSaveMsg }}
+          <div class="goal-save-msg inline-icon-gap" [class.success]="goalSaveStatus === 'success'" [class.error]="goalSaveStatus === 'error'">
+            <ion-icon [name]="goalSaveStatus === 'success' ? 'checkmark-circle-outline' : 'alert-circle-outline'"></ion-icon>
+            <span>{{ goalSaveMsg }}</span>
           </div>
         }
       </div>
@@ -358,7 +366,8 @@
       <div class="modal-footer">
         <button class="btn-cancel" (click)="closeGoalModal()">Cancel</button>
         <button class="btn-save-goal" (click)="saveGoal()" [disabled]="isSaving">
-          {{ isSaving ? 'Saving...' : '💾 Save Goals' }}
+          <span class="btn-icon-label" *ngIf="isSaving">Saving...</span>
+          <span class="btn-icon-label" *ngIf="!isSaving"><ion-icon name="save-outline"></ion-icon> Save Goals</span>
         </button>
       </div>
     </div>
@@ -370,8 +379,11 @@
     <div class="modal-backdrop" (click)="closeMealForm()"></div>
     <div class="modal-panel meal-form-panel">
       <div class="modal-header">
-        <h3>{{ editingMealId ? '✏️ Edit Meal' : '➕ Log Meal' }}</h3>
-        <button class="modal-close" (click)="closeMealForm()">✕</button>
+        <h3 class="title-with-icon">
+          <ion-icon [name]="editingMealId ? 'create-outline' : 'add-outline'"></ion-icon>
+          <span>{{ editingMealId ? 'Edit Meal' : 'Log Meal' }}</span>
+        </h3>
+        <button class="modal-close" (click)="closeMealForm()" title="Close"><ion-icon name="close-outline"></ion-icon></button>
       </div>
 
       <div class="modal-body">
@@ -386,7 +398,7 @@
               [disabled]="isEstimatingAi || !mealForm.name.trim()"
               (click)="estimateWithAi()"
               title="Auto-calculate calories and macro breakdown using AI">
-              <span class="ai-sparkle-icon" [class.spinning]="isEstimatingAi">✨</span>
+              <ion-icon name="sparkles-outline" class="ai-sparkle-icon" [class.spinning]="isEstimatingAi"></ion-icon>
               <span>{{ isEstimatingAi ? 'Estimating with AI...' : 'Get AI Breakdown' }}</span>
             </button>
           </div>
@@ -407,8 +419,9 @@
             @if (showSuggestions && filteredMealSuggestions.length > 0) {
               <div class="meal-suggestions-dropdown" (mousedown)="$event.preventDefault()">
                 <div class="suggestions-header">
-                  <span class="suggestions-kicker">
-                    {{ mealForm.name.trim() ? '⚡ Previous matches (Click to fill)' : '🕐 Recently logged meals' }}
+                  <span class="suggestions-kicker inline-icon-gap">
+                    <ion-icon [name]="mealForm.name.trim() ? 'flash-outline' : 'time-outline'"></ion-icon>
+                    <span>{{ mealForm.name.trim() ? 'Previous matches (Click to fill)' : 'Recently logged meals' }}</span>
                   </span>
                   <span class="suggestions-hint">{{ filteredMealSuggestions.length }} found</span>
                 </div>
@@ -421,21 +434,21 @@
                       (click)="selectSuggestion(item)">
                       <div class="suggestion-main">
                         <div class="suggestion-title-row">
-                          <span class="suggestion-icon">{{ mealTypeIcons[item.mealType] || '🍽️' }}</span>
+                          <span class="suggestion-icon"><ion-icon [name]="mealTypeIcons[item.mealType] || 'restaurant-outline'"></ion-icon></span>
                           <span class="suggestion-name">{{ item.name }}</span>
                           <span class="suggestion-type-badge">{{ item.mealType }}</span>
                         </div>
                         @if (item.notes) {
-                          <div class="suggestion-notes">📝 {{ item.notes }}</div>
+                          <div class="suggestion-notes inline-icon-gap"><ion-icon name="document-text-outline"></ion-icon> {{ item.notes }}</div>
                         }
                       </div>
 
                       <div class="suggestion-macros">
-                        <span class="macro-pill cal-pill">🔥 {{ item.calories }} kcal</span>
+                        <span class="macro-pill cal-pill inline-icon-gap"><ion-icon name="flame-outline"></ion-icon> {{ item.calories }} kcal</span>
                         <div class="sub-macros-row">
-                          <span class="sub-macro" title="Protein">🟢 {{ item.proteinG || 0 }}g</span>
-                          <span class="sub-macro" title="Carbs">🔵 {{ item.carbsG || 0 }}g</span>
-                          <span class="sub-macro" title="Fat">🔴 {{ item.fatG || 0 }}g</span>
+                          <span class="sub-macro inline-icon-gap" title="Protein"><span class="macro-dot dot-protein"></span> {{ item.proteinG || 0 }}g</span>
+                          <span class="sub-macro inline-icon-gap" title="Carbs"><span class="macro-dot dot-carbs"></span> {{ item.carbsG || 0 }}g</span>
+                          <span class="sub-macro inline-icon-gap" title="Fat"><span class="macro-dot dot-fat"></span> {{ item.fatG || 0 }}g</span>
                         </div>
                       </div>
                     </div>
@@ -449,18 +462,20 @@
           @if (autoFilledFromHistory) {
             <div class="autofill-success-banner">
               <div class="autofill-banner-content">
-                <span class="autofill-badge-icon">⚡</span>
+                <ion-icon name="flash-outline" class="autofill-badge-icon"></ion-icon>
                 <span class="autofill-text">
                   Auto-filled from previous log: <strong>{{ autoFilledMealName }}</strong>
                 </span>
               </div>
-              <button type="button" class="btn-dismiss-autofill" (click)="clearAutoFillNotice()" title="Dismiss">✕</button>
+              <button type="button" class="btn-dismiss-autofill" (click)="clearAutoFillNotice()" title="Dismiss">
+                <ion-icon name="close-outline"></ion-icon>
+              </button>
             </div>
           }
 
           @if (aiPortionHint) {
             <div class="ai-portion-tag">
-              <span class="ai-tag-icon">🤖</span>
+              <ion-icon name="hardware-chip-outline" class="ai-tag-icon"></ion-icon>
               <span>{{ aiPortionHint }}</span>
             </div>
           }
@@ -481,7 +496,7 @@
               <button type="button" class="meal-type-pill"
                 [class.active]="mealForm.mealType === type"
                 (click)="selectMealType(type)">
-                {{ mealTypeIcons[type] }} {{ type }}
+                <span class="btn-icon-label"><ion-icon [name]="mealTypeIcons[type]"></ion-icon> {{ type }}</span>
               </button>
             }
           </div>
@@ -492,7 +507,7 @@
 
         <!-- Calories (Primary) -->
         <div class="form-group">
-          <label>🔥 Calories *</label>
+          <label class="inline-icon-gap"><ion-icon name="flame-outline" class="icon-amber"></ion-icon> Calories *</label>
           <div class="macro-input-row">
             <input type="number" class="input-field input-wide" [(ngModel)]="mealForm.calories"
               min="0" max="5000" placeholder="e.g. 450">
@@ -504,28 +519,28 @@
         <div class="form-macros-label">Macros <span class="optional-tag">(optional)</span></div>
         <div class="macro-form-grid">
           <div class="macro-form-item">
-            <label>🟢 Protein</label>
+            <label class="inline-icon-gap"><span class="macro-dot dot-protein"></span> Protein</label>
             <div class="macro-input-row">
               <input type="number" class="input-macro" [(ngModel)]="mealForm.proteinG" min="0" placeholder="0">
               <span class="input-unit">g</span>
             </div>
           </div>
           <div class="macro-form-item">
-            <label>🔵 Carbs</label>
+            <label class="inline-icon-gap"><span class="macro-dot dot-carbs"></span> Carbs</label>
             <div class="macro-input-row">
               <input type="number" class="input-macro" [(ngModel)]="mealForm.carbsG" min="0" placeholder="0">
               <span class="input-unit">g</span>
             </div>
           </div>
           <div class="macro-form-item">
-            <label>🔴 Fat</label>
+            <label class="inline-icon-gap"><span class="macro-dot dot-fat"></span> Fat</label>
             <div class="macro-input-row">
               <input type="number" class="input-macro" [(ngModel)]="mealForm.fatG" min="0" placeholder="0">
               <span class="input-unit">g</span>
             </div>
           </div>
           <div class="macro-form-item">
-            <label>🟣 Fiber</label>
+            <label class="inline-icon-gap"><span class="macro-dot dot-fiber"></span> Fiber</label>
             <div class="macro-input-row">
               <input type="number" class="input-macro" [(ngModel)]="mealForm.fiberG" min="0" placeholder="0">
               <span class="input-unit">g</span>
@@ -540,17 +555,34 @@
         </div>
 
         @if (mealFormError) {
-          <div class="form-error">⚠️ {{ mealFormError }}</div>
+          <div class="form-error inline-icon-gap"><ion-icon name="warning-outline"></ion-icon> {{ mealFormError }}</div>
         }
       </div>
 
       <div class="modal-footer">
         <button class="btn-cancel" (click)="closeMealForm()">Cancel</button>
         <button class="btn-save-goal" (click)="saveMeal()" [disabled]="isLoggingMeal">
-          {{ isLoggingMeal ? 'Saving...' : (editingMealId ? '💾 Update Meal' : '✅ Log Meal') }}
+          <span class="btn-icon-label" *ngIf="isLoggingMeal">Saving...</span>
+          <span class="btn-icon-label" *ngIf="!isLoggingMeal">
+            <ion-icon [name]="editingMealId ? 'save-outline' : 'checkmark-circle-outline'"></ion-icon>
+            <span>{{ editingMealId ? 'Update Meal' : 'Log Meal' }}</span>
+          </span>
         </button>
       </div>
     </div>
+  }
+
+  <!-- Mobile Floating Add Meal Button -->
+  @if (!isLoading) {
+    <button
+      type="button"
+      class="fab-add-meal"
+      (click)="openAddMeal()"
+      aria-label="Add Meal"
+      title="Add Meal">
+      <ion-icon name="add-outline"></ion-icon>
+      <span>Add Meal</span>
+    </button>
   }
 
 </div>

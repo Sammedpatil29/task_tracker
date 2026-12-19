@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IonIcon } from '@ionic/angular';
 import { TaskTrackerService } from '../../services/task-tracker.service';
 import { LoaderComponent } from '../loader/loader.component';
 
@@ -40,7 +41,7 @@ import { RouterModule } from '@angular/router';
 @Component({
   selector: 'app-diet',
   standalone: true,
-  imports: [CommonModule, FormsModule, LoaderComponent, RouterModule],
+  imports: [CommonModule, FormsModule, IonIcon, LoaderComponent, RouterModule],
   templateUrl: './diet.component.html',
   styleUrl: './diet.component.css'
 })
@@ -58,6 +59,7 @@ export class DietComponent implements OnInit {
   goalDraft: DietGoal = { ...this.goal };
   showGoalModal: boolean = false;
   goalSaveMsg: string = '';
+  goalSaveStatus: 'success' | 'error' | null = null;
 
   // Meal logs for current date
   mealLogs: MealLog[] = [];
@@ -100,9 +102,9 @@ export class DietComponent implements OnInit {
 
   readonly mealTypes = ['Breakfast', 'Lunch', 'Dinner', 'Snack', 'Pre-Workout', 'Post-Workout'];
   readonly mealTypeIcons: Record<string, string> = {
-    'Breakfast': '🌅', 'Lunch': '☀️', 'Dinner': '🌙',
-    'Snack': '🍎', 'Pre-Workout': '💪', 'Post-Workout': '🏋️', 'Meal': '🍽️',
-    'Other': '🍽️', 'Uncategorized': '🍽️'
+    'Breakfast': 'partly-sunny-outline', 'Lunch': 'sunny-outline', 'Dinner': 'moon-outline',
+    'Snack': 'nutrition-outline', 'Pre-Workout': 'barbell-outline', 'Post-Workout': 'fitness-outline', 'Meal': 'restaurant-outline',
+    'Other': 'restaurant-outline', 'Uncategorized': 'restaurant-outline'
   };
   readonly macroColors = { calories: '#f59e0b', protein: '#10b981', carbs: '#3b82f6', fat: '#f43f5e', fiber: '#8b5cf6' };
 
@@ -253,6 +255,7 @@ export class DietComponent implements OnInit {
   openGoalModal() {
     this.goalDraft = { ...this.goal };
     this.goalSaveMsg = '';
+    this.goalSaveStatus = null;
     this.showGoalModal = true;
   }
 
@@ -262,23 +265,27 @@ export class DietComponent implements OnInit {
 
   saveGoal() {
     if (!this.goalDraft.dailyCalories || this.goalDraft.dailyCalories < 500) {
-      this.goalSaveMsg = '⚠️ Calories must be at least 500';
+      this.goalSaveMsg = 'Calories must be at least 500';
+      this.goalSaveStatus = 'error';
       return;
     }
     this.isSaving = true;
     this.goalSaveMsg = '';
+    this.goalSaveStatus = null;
     this.tracker.saveDietGoal(this.goalDraft).subscribe({
       next: (saved: any) => {
         this.goal = { ...this.goalDraft, isDefault: false };
         if (this.goal.waterMl) {
           this.tracker.waterGoal$.next(this.goal.waterMl);
         }
-        this.goalSaveMsg = '✅ Goals saved!';
+        this.goalSaveMsg = 'Goals saved!';
+        this.goalSaveStatus = 'success';
         this.isSaving = false;
         setTimeout(() => this.showGoalModal = false, 800);
       },
       error: () => {
-        this.goalSaveMsg = '❌ Failed to save. Please try again.';
+        this.goalSaveMsg = 'Failed to save. Please try again.';
+        this.goalSaveStatus = 'error';
         this.isSaving = false;
       }
     });

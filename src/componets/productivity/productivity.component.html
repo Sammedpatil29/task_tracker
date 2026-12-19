@@ -3,31 +3,36 @@
   <!-- TOP HEADER -->
   <div class="header-container">
     <div class="header-text">
-      <h2>⏱️ Productivity & Time Tracker</h2>
-      <p>Log your daily activities, eliminate time leaks, and align your schedule with your 24-hour goal allocation.</p>
+      <h2 class="title-with-icon"><ion-icon name="timer-outline"></ion-icon> Productivity &amp; Time Tracker</h2>
     </div>
 
     <!-- Header Actions (Date Navigator & Edit Goals Button) -->
     <div class="header-actions">
       <!-- Date Switcher -->
       <div class="date-navigator">
-        <button type="button" class="date-nav-btn" (click)="navigateDate(-1)" title="Previous Day">‹</button>
+        <button type="button" class="date-nav-btn" (click)="navigateDate(-1)" title="Previous Day">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </button>
         <span class="current-date-pill" [class.is-today-pill]="isToday()">
           {{ selectedDateFormatted }}
         </span>
-        <button type="button" class="date-nav-btn" (click)="navigateDate(1)" title="Next Day">›</button>
+        <button type="button" class="date-nav-btn" (click)="navigateDate(1)" title="Next Day">
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </button>
         <button type="button" class="btn-today" *ngIf="!isToday()" (click)="setToday()">Today</button>
       </div>
 
       <div class="header-action-btns">
         <!-- Compare Button -->
         <a routerLink="/analytics" [queryParams]="{ tab: 'productivity' }" class="btn-compare" title="Compare 24h Target Goal vs Actual Daily Schedule in Analytics">
-          📊 View Analytics ➔
+          <ion-icon name="analytics-outline"></ion-icon>
+          <span>View Analytics</span>
+          <ion-icon name="arrow-forward-outline"></ion-icon>
         </a>
 
         <!-- Edit Categories Button -->
         <button type="button" class="btn-edit-categories" (click)="openCategoryModal()">
-          ⚙️ Edit Categories & Goals
+          <span class="btn-icon-label"><ion-icon name="settings-outline"></ion-icon> Edit Categories &amp; Goals</span>
         </button>
       </div>
     </div>
@@ -49,9 +54,9 @@
         </div>
 
         <div class="meter-stat-pills">
-          <span class="meter-pill pill-logged">✅ {{ totalLoggedHours }}h Logged</span>
-          <span class="meter-pill pill-remaining">⏳ {{ remainingHours }}h Remaining</span>
-          <span class="meter-pill pill-target">🎯 24.0h Budget</span>
+          <span class="meter-pill pill-logged inline-icon-gap"><ion-icon name="checkmark-circle-outline"></ion-icon> {{ totalLoggedHours }}h Logged</span>
+          <span class="meter-pill pill-remaining inline-icon-gap"><ion-icon name="hourglass-outline"></ion-icon> {{ remainingHours }}h Remaining</span>
+          <span class="meter-pill pill-target inline-icon-gap"><ion-icon name="locate-outline"></ion-icon> 24.0h Budget</span>
         </div>
       </div>
 
@@ -76,8 +81,8 @@
         <!-- QUICK ACTIVITY LOGGER CARD -->
         <div class="card log-input-card">
           <div class="card-title-row">
-            <h3>✍️ Log Time Block</h3>
-            <span class="overlap-shield-tag" title="Strict non-overlapping time protected">🛡️ Overlap Protected</span>
+            <h3 class="title-with-icon"><ion-icon name="create-outline"></ion-icon> Log Time Block</h3>
+            <span class="overlap-shield-tag inline-icon-gap" title="Strict non-overlapping time protected"><ion-icon name="shield-checkmark-outline"></ion-icon> Overlap Protected</span>
           </div>
 
           <form (ngSubmit)="addActivityLog()" class="log-form">
@@ -100,7 +105,7 @@
                 <label>Category</label>
                 <select [(ngModel)]="logCategoryId" name="logCategoryId" required>
                   <option *ngFor="let cat of categories" [ngValue]="cat.id">
-                    {{ cat.emoji }} {{ cat.name }}
+                    {{ cat.name }}
                   </option>
                 </select>
               </div>
@@ -135,8 +140,8 @@
                   type="submit"
                   class="btn-add-log"
                   [disabled]="isSavingLog || !logTitle.trim()">
-                  <span *ngIf="isSavingLog">Saving... ⏳</span>
-                  <span *ngIf="!isSavingLog">+ Add Log ⏱️</span>
+                  <span class="btn-icon-label" *ngIf="isSavingLog"><ion-icon name="hourglass-outline"></ion-icon> Saving...</span>
+                  <span class="btn-icon-label" *ngIf="!isSavingLog"><ion-icon name="add-outline"></ion-icon> Add Log <ion-icon name="timer-outline"></ion-icon></span>
                 </button>
               </div>
             </div>
@@ -147,12 +152,12 @@
         <!-- CHRONOLOGICAL ACTIVITY TIMELINE -->
         <div class="card timeline-card">
           <div class="card-title-row">
-            <h3>📅 Schedule Timeline</h3>
+            <h3 class="title-with-icon"><ion-icon name="calendar-outline"></ion-icon> Schedule Timeline</h3>
             <span class="timeline-count-badge">{{ logs.length }} Blocks Logged</span>
           </div>
 
           <div *ngIf="logs.length === 0" class="empty-timeline">
-            <span class="empty-icon">⏳</span>
+            <span class="empty-icon"><ion-icon name="hourglass-outline"></ion-icon></span>
             <h4>No activity blocks logged for this day</h4>
             <p>Use the form above to log your daily activities. Time blocks cannot overlap.</p>
           </div>
@@ -170,8 +175,9 @@
 
               <div class="timeline-content-col">
                 <div class="log-title-wrap">
-                  <span class="log-cat-pill" [style.background-color]="(getLogCategory(log)?.color || '#10b981') + '22'" [style.color]="getLogCategory(log)?.color || '#10b981'">
-                    {{ getLogCategory(log)?.emoji || '⚡' }} {{ getLogCategory(log)?.name || 'General' }}
+                  <span class="log-cat-pill inline-icon-gap" [style.background-color]="(getLogCategory(log)?.color || '#10b981') + '22'" [style.color]="getLogCategory(log)?.color || '#10b981'">
+                    <ion-icon [name]="getCategoryIcon(getLogCategory(log)?.emoji, getLogCategory(log)?.name)"></ion-icon>
+                    <span>{{ getLogCategory(log)?.name || 'General' }}</span>
                   </span>
                   <span class="log-title-text">{{ log.title }}</span>
                 </div>
@@ -183,7 +189,7 @@
                   class="btn-delete-log"
                   (click)="deleteLog(log)"
                   title="Delete log entry">
-                  ✕
+                  <ion-icon name="close-outline"></ion-icon>
                 </button>
               </div>
 
@@ -197,18 +203,17 @@
       <div class="categories-column">
         <div class="card categories-breakdown-card">
           <div class="card-title-row">
-            <h3>🎯 24h Category Breakdown</h3>
+            <h3 class="title-with-icon"><ion-icon name="locate-outline"></ion-icon> 24h Category Breakdown</h3>
             <span class="budget-tag">Daily Goals</span>
           </div>
-          <p class="card-caption">Track your actual logged hours against your daily target allocations.</p>
 
           <div class="category-breakdown-list">
             <div *ngFor="let sum of categorySummaries" class="category-progress-item">
               
               <div class="cat-item-header">
                 <div class="cat-name-box">
-                  <span class="cat-emoji-box" [style.background-color]="sum.category.color + '20'">
-                    {{ sum.category.emoji }}
+                  <span class="cat-emoji-box" [style.background-color]="sum.category.color + '20'" [style.color]="sum.category.color">
+                    <ion-icon [name]="getCategoryIcon(sum.category.emoji, sum.category.name)"></ion-icon>
                   </span>
                   <div>
                     <h4 class="cat-name">{{ sum.category.name }}</h4>
@@ -238,7 +243,7 @@
 
           <div class="card-footer-note">
             <span>Need to adjust your target hours?</span>
-            <a class="edit-link" (click)="openCategoryModal()">Edit 24h Goals →</a>
+            <a class="edit-link inline-icon-gap" (click)="openCategoryModal()">Edit 24h Goals <ion-icon name="arrow-forward-outline"></ion-icon></a>
           </div>
 
         </div>
@@ -254,15 +259,17 @@
       
       <div class="modal-header">
         <div class="modal-title-group">
-          <span class="modal-badge" *ngIf="isOnboarding">🚀 Initial Setup</span>
-          <span class="modal-badge badge-edit" *ngIf="!isOnboarding">⚙️ Configure Goals</span>
+          <span class="modal-badge inline-icon-gap" *ngIf="isOnboarding"><ion-icon name="rocket-outline"></ion-icon> Initial Setup</span>
+          <span class="modal-badge badge-edit inline-icon-gap" *ngIf="!isOnboarding"><ion-icon name="settings-outline"></ion-icon> Configure Goals</span>
           <h3>{{ isOnboarding ? 'Set Up Your 24-Hour Daily Budget' : 'Edit Categories & 24h Goals' }}</h3>
           <p class="modal-subtitle">
             Distribute your full 24 hours across key life categories. The total target must equal exactly 24.0 hours.
           </p>
         </div>
 
-        <button *ngIf="!isOnboarding" type="button" class="btn-modal-close" (click)="closeCategoryModal()">✕</button>
+        <button *ngIf="!isOnboarding" type="button" class="btn-modal-close" (click)="closeCategoryModal()" title="Close">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
       </div>
 
       <div class="modal-body">
@@ -277,12 +284,12 @@
           </div>
 
           <div class="gauge-status-msg">
-            <span *ngIf="isModalHoursValid">✅ Perfect! Allocation totals exactly 24.0 hours.</span>
-            <span *ngIf="!isModalHoursValid && modalTotalHours < 24.0">
-              ⚠️ Missing {{ 24.0 - modalTotalHours | number:'1.1-1' }} hrs to reach 24.0 hours.
+            <span class="inline-icon-gap" *ngIf="isModalHoursValid"><ion-icon name="checkmark-circle-outline"></ion-icon> Perfect! Allocation totals exactly 24.0 hours.</span>
+            <span class="inline-icon-gap" *ngIf="!isModalHoursValid && modalTotalHours < 24.0">
+              <ion-icon name="warning-outline"></ion-icon> Missing {{ 24.0 - modalTotalHours | number:'1.1-1' }} hrs to reach 24.0 hours.
             </span>
-            <span *ngIf="!isModalHoursValid && modalTotalHours > 24.0">
-              ⚠️ Exceeds 24.0 hours by {{ modalTotalHours - 24.0 | number:'1.1-1' }} hrs.
+            <span class="inline-icon-gap" *ngIf="!isModalHoursValid && modalTotalHours > 24.0">
+              <ion-icon name="warning-outline"></ion-icon> Exceeds 24.0 hours by {{ modalTotalHours - 24.0 | number:'1.1-1' }} hrs.
             </span>
           </div>
         </div>
@@ -291,14 +298,14 @@
         <div class="modal-categories-list">
           <div *ngFor="let cat of editingCategories; let i = index" class="modal-cat-row">
             
-            <!-- Emoji Input -->
-            <input
-              type="text"
-              class="cat-emoji-input"
-              [(ngModel)]="cat.emoji"
-              maxlength="4"
-              title="Category Emoji"
-            />
+            <!-- Icon Picker (cycles curated vector icons; preserves DB compatibility) -->
+            <button
+              type="button"
+              class="cat-emoji-input cat-icon-btn"
+              (click)="cycleCategoryIcon(cat)"
+              [title]="'Change icon (' + (cat.name || 'Category') + ')'">
+              <ion-icon [name]="getCategoryIcon(cat.emoji, cat.name)" [style.color]="cat.color"></ion-icon>
+            </button>
 
             <!-- Category Name -->
             <input
@@ -337,7 +344,7 @@
               class="btn-remove-cat"
               (click)="removeCategoryRow(i)"
               title="Remove Category">
-              🗑️
+              <ion-icon name="trash-outline"></ion-icon>
             </button>
           </div>
         </div>
@@ -345,10 +352,10 @@
         <!-- Modal Utility Actions -->
         <div class="modal-utils-row">
           <button type="button" class="btn-add-cat-row" (click)="addCategoryRow()">
-            + Add Category
+            <span class="btn-icon-label"><ion-icon name="add-outline"></ion-icon> Add Category</span>
           </button>
           <button type="button" class="btn-template-reset" (click)="loadDefaultTemplate()">
-            🔄 Load Recommended 24h Template
+            <span class="btn-icon-label"><ion-icon name="refresh-outline"></ion-icon> Load Recommended 24h Template</span>
           </button>
         </div>
 
@@ -368,8 +375,8 @@
           class="btn-modal-save"
           [disabled]="isSavingCategories || !isModalHoursValid"
           (click)="saveCategories()">
-          <span *ngIf="isSavingCategories">Saving Goals... ⏳</span>
-          <span *ngIf="!isSavingCategories">Save 24h Goals 🎯</span>
+          <span class="btn-icon-label" *ngIf="isSavingCategories"><ion-icon name="hourglass-outline"></ion-icon> Saving Goals...</span>
+          <span class="btn-icon-label" *ngIf="!isSavingCategories"><ion-icon name="save-outline"></ion-icon> Save 24h Goals</span>
         </button>
       </div>
 
@@ -384,7 +391,7 @@
       <div class="modal-header">
         <div class="modal-title-group">
           <div class="compare-title-row">
-            <span class="modal-badge badge-compare">📊 24-Hour Goal vs Actual Graph</span>
+            <span class="modal-badge badge-compare inline-icon-gap"><ion-icon name="analytics-outline"></ion-icon> 24-Hour Goal vs Actual Graph</span>
             
             <!-- Range Selector -->
             <div class="compare-range-pills">
@@ -417,8 +424,8 @@
               class="btn-toggle-large"
               (click)="toggleLargeView()"
               [title]="isLargeView ? 'Switch to Standard View' : 'Expand to Fullscreen Large View'">
-              <span *ngIf="!isLargeView">⛶ Large View</span>
-              <span *ngIf="isLargeView">🗗 Standard View</span>
+              <span class="btn-icon-label" *ngIf="!isLargeView"><ion-icon name="expand-outline"></ion-icon> Large View</span>
+              <span class="btn-icon-label" *ngIf="isLargeView"><ion-icon name="contract-outline"></ion-icon> Standard View</span>
             </button>
           </div>
 
@@ -428,7 +435,7 @@
           </p>
         </div>
 
-        <button type="button" class="btn-modal-close" (click)="closeCompareModal()">✕</button>
+        <button type="button" class="btn-modal-close" (click)="closeCompareModal()" title="Close"><ion-icon name="close-outline"></ion-icon></button>
       </div>
 
       <!-- Modal Body (Graph) -->
@@ -444,7 +451,7 @@
             <!-- FIXED LEFT COLUMN: TARGET GOAL BAR -->
             <div class="fixed-goal-col">
               <div class="col-head-box">
-                <span class="col-badge-goal">🎯 Target Goal</span>
+                <span class="col-badge-goal inline-icon-gap"><ion-icon name="locate-outline"></ion-icon> Target Goal</span>
                 <span class="col-subtext">{{ totalCategoryBudget }}h Budget</span>
               </div>
 
@@ -460,7 +467,7 @@
                   <!-- Rich Tooltip on Hover -->
                   <div class="segment-tooltip">
                     <strong>Target Allocation</strong>
-                    <span>{{ cat.emoji }} {{ cat.name }}: <strong>{{ cat.targetHours }} hrs</strong></span>
+                    <span class="inline-icon-gap"><ion-icon [name]="getCategoryIcon(cat.emoji, cat.name)"></ion-icon> {{ cat.name }}: <strong>{{ cat.targetHours }} hrs</strong></span>
                     <small>{{ ((cat.targetHours || 0) / (totalCategoryBudget || 24)) * 100 | number:'1.0-1' }}% of budget</small>
                   </div>
                 </div>
@@ -510,7 +517,7 @@
 
                       <!-- Overflow Badge / Cross Indicator if logged > target -->
                       <div *ngIf="seg.isOverTarget" class="slot-overflow-tag" [title]="'+' + seg.overflowHours + 'h over goal (' + seg.loggedHours + 'h / ' + seg.targetHours + 'h)'">
-                        <span>+{{ seg.overflowHours }}h ⚠️</span>
+                        <span class="inline-icon-gap">+{{ seg.overflowHours }}h <ion-icon name="warning-outline"></ion-icon></span>
                       </div>
 
                       <!-- Slot Label / Content -->
@@ -529,8 +536,8 @@
                       <!-- Tooltip on hover -->
                       <div class="segment-tooltip slot-tooltip">
                         <strong>{{ day.formattedDate }}</strong>
-                        <span>{{ seg.emoji }} {{ seg.name }}: <strong>{{ seg.loggedHours }}h</strong> / {{ seg.targetHours }}h</span>
-                        <small *ngIf="seg.isOverTarget" style="color: #f87171;">⚠️ Exceeded target by +{{ seg.overflowHours }}h</small>
+                        <span class="inline-icon-gap"><ion-icon [name]="getCategoryIcon(seg.emoji, seg.name)"></ion-icon> {{ seg.name }}: <strong>{{ seg.loggedHours }}h</strong> / {{ seg.targetHours }}h</span>
+                        <small *ngIf="seg.isOverTarget" class="inline-icon-gap" style="color: #f87171;"><ion-icon name="warning-outline"></ion-icon> Exceeded target by +{{ seg.overflowHours }}h</small>
                         <small *ngIf="!seg.isOverTarget && seg.loggedHours > 0">{{ seg.fillPct }}% of daily goal</small>
                         <small *ngIf="seg.loggedHours === 0">0h logged</small>
                       </div>
@@ -557,7 +564,7 @@
             <div class="legend-items-wrap">
               <div *ngFor="let cat of categories" class="comp-legend-item">
                 <span class="legend-color-dot" [style.background-color]="cat.color"></span>
-                <span class="legend-cat-text">{{ cat.emoji }} {{ cat.name }} ({{ cat.targetHours }}h)</span>
+                <span class="legend-cat-text inline-icon-gap"><ion-icon [name]="getCategoryIcon(cat.emoji, cat.name)" [style.color]="cat.color"></ion-icon> {{ cat.name }} ({{ cat.targetHours }}h)</span>
               </div>
             </div>
           </div>

@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IonIcon } from '@ionic/angular';
 import { TaskTrackerService } from '../../services/task-tracker.service';
 import { ModalService } from '../../services/modal.service';
 import { LoaderComponent } from '../loader/loader.component';
+import { CATEGORY_ICON_OPTIONS, getCategoryIcon } from '../../app/app-icons';
 
 export interface ProductivityCategory {
   id?: number;
@@ -64,11 +66,12 @@ import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-productivity',
-  imports: [CommonModule, FormsModule, LoaderComponent, RouterModule],
+  imports: [CommonModule, FormsModule, IonIcon, LoaderComponent, RouterModule],
   templateUrl: './productivity.component.html',
   styleUrl: './productivity.component.css'
 })
 export class ProductivityComponent implements OnInit {
+  readonly getCategoryIcon = getCategoryIcon;
   isLoading: boolean = true;
   isSavingLog: boolean = false;
   isSavingCategories: boolean = false;
@@ -436,6 +439,12 @@ export class ProductivityComponent implements OnInit {
     });
   }
 
+  cycleCategoryIcon(cat: ProductivityCategory) {
+    const idx = CATEGORY_ICON_OPTIONS.findIndex(o => o.emoji === cat.emoji);
+    const next = CATEGORY_ICON_OPTIONS[(idx + 1) % CATEGORY_ICON_OPTIONS.length];
+    cat.emoji = next.emoji;
+  }
+
   removeCategoryRow(index: number) {
     if (this.editingCategories.length <= 1) {
       this.modalService.alert('Minimum Limit', 'You must have at least one category.');
@@ -474,7 +483,7 @@ export class ProductivityComponent implements OnInit {
         }
         this.showCategoryModal = false;
         this.isOnboarding = false;
-        this.modalService.alert('Goals Saved! 🎯', 'Your 24-hour daily productivity goals have been updated successfully.');
+        this.modalService.alert('Goals Saved', 'Your 24-hour daily productivity goals have been updated successfully.');
         this.loadLogs();
       },
       error: (err: any) => {
@@ -513,7 +522,7 @@ export class ProductivityComponent implements OnInit {
 
       if (startMin < exEnd && endMin > exStart) {
         this.modalService.alert(
-          '⚠️ Time Conflict Detected',
+          'Time Conflict Detected',
           `The slot ${this.logStartTime} - ${this.logEndTime} overlaps with your existing log: '${existing.title}' (${existing.startTime} - ${existing.endTime}). Please choose a non-overlapping time window.`
         );
         return;
@@ -556,7 +565,7 @@ export class ProductivityComponent implements OnInit {
 
   async deleteLog(log: ActivityLog) {
     const confirmed = await this.modalService.confirm(
-      'Delete Time Log 🗑️',
+      'Delete Time Log',
       `Are you sure you want to delete the time block '${log.title}' (${log.startTime} - ${log.endTime})?`,
       'Delete',
       true

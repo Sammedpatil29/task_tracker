@@ -4,10 +4,13 @@
 @import "@ionic/angular/css/typography.css";
 
 :root {
-  --ion-safe-area-top: env(safe-area-inset-top, 0px);
-  --ion-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --app-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --app-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --ion-safe-area-top: var(--app-safe-top);
+  --ion-safe-area-bottom: var(--app-safe-bottom);
   --ion-safe-area-left: env(safe-area-inset-left, 0px);
   --ion-safe-area-right: env(safe-area-inset-right, 0px);
+  color-scheme: dark;
 
   --bg-app: #090d16;
   --bg-sidebar: #0f172a;
@@ -40,6 +43,7 @@
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --bg-app: #090d16;
   --bg-sidebar: #0f172a;
   --bg-topbar: #0f172a;
@@ -71,6 +75,7 @@
 }
 
 [data-theme='light'] {
+  color-scheme: light;
   --bg-app: #f8fafc;
   --bg-sidebar: #ffffff;
   --bg-topbar: #ffffff;
@@ -103,6 +108,17 @@
 
 * {
   box-sizing: border-box;
+}
+
+ion-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.inline-icon {
+  font-size: 1.1em;
 }
 
 html {

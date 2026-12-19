@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IonIcon } from '@ionic/angular';
 import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-modal',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IonIcon],
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.css'
 })

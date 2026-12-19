@@ -8,6 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="alternate icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
   <link rel="alternate icon" type="image/svg+xml" href="favicon.svg">
@@ -15,14 +16,19 @@
     (function() {
       try {
         const saved = localStorage.getItem('discipline_theme');
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (saved === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.style.colorScheme = 'light';
           document.documentElement.classList.remove('dark-theme');
           document.documentElement.classList.add('light-theme');
+          if (metaTheme) metaTheme.setAttribute('content', '#ffffff');
         } else {
           document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.style.colorScheme = 'dark';
           document.documentElement.classList.add('dark-theme');
           document.documentElement.classList.remove('light-theme');
+          if (metaTheme) metaTheme.setAttribute('content', '#0f172a');
         }
       } catch (e) {}
     })();

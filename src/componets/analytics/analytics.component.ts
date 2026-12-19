@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IonIcon } from '@ionic/angular';
 import { TaskTrackerService } from '../../services/task-tracker.service';
 import { LoaderComponent } from '../loader/loader.component';
+import { YearlyHeatmapModalComponent } from '../yearly-heatmap-modal/yearly-heatmap-modal.component';
+import { getCategoryIcon } from '../../app/app-icons';
 
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
@@ -54,11 +57,12 @@ export interface Milestone {
 @Component({
   selector: 'app-analytics',
   standalone: true,
-  imports: [CommonModule, LoaderComponent, RouterModule],
+  imports: [CommonModule, IonIcon, LoaderComponent, YearlyHeatmapModalComponent, RouterModule],
   templateUrl: './analytics.component.html',
   styleUrl: './analytics.component.css'
 })
 export class AnalyticsComponent implements OnInit {
+  readonly getCategoryIcon = getCategoryIcon;
   isLoading: boolean = true;
   timeRange: '7d' | '30d' | 'all' = '7d';
 
@@ -120,6 +124,17 @@ export class AnalyticsComponent implements OnInit {
 
   // Active Feature Tab
   activeTab: 'discipline' | 'productivity' | 'diet' = 'discipline';
+
+  // Detailed GitHub-Style Yearly Heatmap Dialog State
+  showDetailedHeatmapModal: boolean = false;
+
+  openDetailedHeatmap() {
+    this.showDetailedHeatmapModal = true;
+  }
+
+  closeDetailedHeatmap() {
+    this.showDetailedHeatmapModal = false;
+  }
 
   setActiveTab(tab: 'discipline' | 'productivity' | 'diet') {
     this.activeTab = tab;
@@ -360,7 +375,7 @@ export class AnalyticsComponent implements OnInit {
     };
 
     let topCatName = '';
-    let topCatEmoji = '⏱️';
+    let topCatEmoji = 'timer-outline';
     let maxCatHours = -1;
     let balancedCount = 0;
 
@@ -373,28 +388,33 @@ export class AnalyticsComponent implements OnInit {
       const diffHours = Math.round((avgDailyH - targetH) * 10) / 10;
 
       let status = 'on_track';
-      let statusLabel = '🟢 On Track';
+      let statusLabel = 'On Track';
+      let statusIcon = 'checkmark-circle-outline';
 
       if (adherenceRate >= 90 && adherenceRate <= 115) {
         status = 'mastered';
-        statusLabel = '🎯 Target Mastered';
+        statusLabel = 'Target Mastered';
+        statusIcon = 'locate-outline';
         balancedCount++;
       } else if (adherenceRate > 115) {
         status = 'over';
-        statusLabel = '⚠️ Over Goal';
+        statusLabel = 'Over Goal';
+        statusIcon = 'warning-outline';
       } else if (adherenceRate >= 65) {
         status = 'on_track';
-        statusLabel = '🟢 On Track';
+        statusLabel = 'On Track';
+        statusIcon = 'checkmark-circle-outline';
         balancedCount++;
       } else {
         status = 'behind';
-        statusLabel = '⏳ Needs Focus';
+        statusLabel = 'Needs Focus';
+        statusIcon = 'hourglass-outline';
       }
 
       if (totalLoggedH > maxCatHours) {
         maxCatHours = totalLoggedH;
         topCatName = cat.name;
-        topCatEmoji = cat.emoji || '⏱️';
+        topCatEmoji = cat.emoji || 'timer-outline';
       }
 
       return {
@@ -409,7 +429,8 @@ export class AnalyticsComponent implements OnInit {
         fillPct: Math.min(100, adherenceRate),
         diffHours,
         status,
-        statusLabel
+        statusLabel,
+        statusIcon
       };
     });
 
@@ -860,10 +881,10 @@ export class AnalyticsComponent implements OnInit {
       const storedDate = this.achievementsMap.get(badgeKey);
       if (storedDate) {
         const d = new Date(storedDate);
-        return `Unlocked on ${d.toLocaleDateString('default', { month: 'short', day: 'numeric', year: 'numeric' })} ✨`;
+        return `Unlocked on ${d.toLocaleDateString('default', { month: 'short', day: 'numeric', year: 'numeric' })}`;
       }
       if (conditionMet) {
-        return 'Unlocked ✨';
+        return 'Unlocked';
       }
       return defaultFallback;
     };
@@ -875,7 +896,7 @@ export class AnalyticsComponent implements OnInit {
     this.milestones = [
       {
         id: 'first_win',
-        icon: '🚀',
+        icon: 'rocket-outline',
         title: 'First Step',
         description: 'Completed your very first discipline habit log.',
         unlocked: isUnlocked('first_win', totalWins >= 1),
@@ -885,7 +906,7 @@ export class AnalyticsComponent implements OnInit {
       },
       {
         id: 'streak_3',
-        icon: '🔥',
+        icon: 'flame-outline',
         title: 'Ignition Streak',
         description: 'Maintained a consecutive 3-day discipline streak.',
         unlocked: isUnlocked('streak_3', this.longestStreak >= 3),
@@ -895,7 +916,7 @@ export class AnalyticsComponent implements OnInit {
       },
       {
         id: 'streak_7',
-        icon: '⚡',
+        icon: 'flash-outline',
         title: 'Discipline Warrior',
         description: 'Maintained a full 7-day unbroken habit streak.',
         unlocked: isUnlocked('streak_7', this.longestStreak >= 7),
@@ -905,7 +926,7 @@ export class AnalyticsComponent implements OnInit {
       },
       {
         id: 'perfect_day',
-        icon: '🎯',
+        icon: 'locate-outline',
         title: 'Flawless Execution',
         description: 'Completed 100% of all active habits in a single day.',
         unlocked: isUnlocked('perfect_day', hasPerfectDay),
@@ -915,7 +936,7 @@ export class AnalyticsComponent implements OnInit {
       },
       {
         id: 'centurion',
-        icon: '🏆',
+        icon: 'trophy-outline',
         title: 'Century Club',
         description: 'Logged 50 or more lifetime discipline completions.',
         unlocked: isUnlocked('centurion', totalWins >= 50),
@@ -928,17 +949,17 @@ export class AnalyticsComponent implements OnInit {
 
   detectHabitEmoji(name: string): string {
     const n = (name || '').toLowerCase();
-    if (n.includes('gym') || n.includes('workout') || n.includes('fitness') || n.includes('exercise')) return '🏋️‍♂️';
-    if (n.includes('code') || n.includes('dev') || n.includes('program') || n.includes('software')) return '💻';
-    if (n.includes('read') || n.includes('book') || n.includes('study') || n.includes('learn')) return '📚';
-    if (n.includes('water') || n.includes('hydrate') || n.includes('drink')) return '💧';
-    if (n.includes('meditat') || n.includes('mindful') || n.includes('breath') || n.includes('yoga')) return '🧘';
-    if (n.includes('run') || n.includes('walk') || n.includes('jog') || n.includes('cardio')) return '🏃';
-    if (n.includes('sleep') || n.includes('rest') || n.includes('bed')) return '😴';
-    if (n.includes('diet') || n.includes('eat') || n.includes('meal') || n.includes('food')) return '🥗';
-    if (n.includes('journal') || n.includes('write') || n.includes('diary')) return '✍️';
-    if (n.includes('clean') || n.includes('tidy') || n.includes('chore')) return '🧹';
-    return '🎯';
+    if (n.includes('gym') || n.includes('workout') || n.includes('fitness') || n.includes('exercise')) return 'barbell-outline';
+    if (n.includes('code') || n.includes('dev') || n.includes('program') || n.includes('software')) return 'code-slash-outline';
+    if (n.includes('read') || n.includes('book') || n.includes('study') || n.includes('learn')) return 'book-outline';
+    if (n.includes('water') || n.includes('hydrate') || n.includes('drink')) return 'water-outline';
+    if (n.includes('meditat') || n.includes('mindful') || n.includes('breath') || n.includes('yoga')) return 'flower-outline';
+    if (n.includes('run') || n.includes('walk') || n.includes('jog') || n.includes('cardio')) return 'walk-outline';
+    if (n.includes('sleep') || n.includes('rest') || n.includes('bed')) return 'bed-outline';
+    if (n.includes('diet') || n.includes('eat') || n.includes('meal') || n.includes('food')) return 'nutrition-outline';
+    if (n.includes('journal') || n.includes('write') || n.includes('diary')) return 'create-outline';
+    if (n.includes('clean') || n.includes('tidy') || n.includes('chore')) return 'brush-outline';
+    return 'locate-outline';
   }
 
   private formatDate(d: Date): string {

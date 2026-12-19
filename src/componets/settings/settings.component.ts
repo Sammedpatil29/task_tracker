@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { IonIcon } from '@ionic/angular';
 import { TaskTrackerService } from '../../services/task-tracker.service';
 import { ModalService } from '../../services/modal.service';
 import { HydrationService, HydrationSettings } from '../../services/hydration.service';
@@ -10,7 +11,7 @@ import { LoaderComponent } from '../loader/loader.component';
 
 @Component({
   selector: 'app-settings',
-  imports: [CommonModule, FormsModule, LoaderComponent],
+  imports: [CommonModule, FormsModule, IonIcon, LoaderComponent],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.css'
 })
@@ -30,9 +31,9 @@ export class SettingsComponent implements OnInit {
 
   // Theme state
   themeOptions: { label: string; value: ThemeMode; icon: string; desc: string }[] = [
-    { label: 'Light Mode', value: 'light', icon: '☀️', desc: 'Clean, bright interface' },
-    { label: 'Dark Mode', value: 'dark', icon: '🌙', desc: 'Sleek obsidian night theme' },
-    { label: 'System Default', value: 'system', icon: '💻', desc: 'Syncs with your OS theme' }
+    { label: 'Light Mode', value: 'light', icon: 'sunny-outline', desc: 'Clean, bright interface' },
+    { label: 'Dark Mode', value: 'dark', icon: 'moon-outline', desc: 'Sleek obsidian night theme' },
+    { label: 'System Default', value: 'system', icon: 'laptop-outline', desc: 'Syncs with your OS theme' }
   ];
 
   // Hydration state
@@ -59,7 +60,7 @@ export class SettingsComponent implements OnInit {
 
   async logout() {
     const confirmed = await this.modalService.confirm(
-      'Sign Out 🚪',
+      'Sign Out',
       'Are you sure you want to log out of your Discipline Tracker session?',
       'Logout',
       true
@@ -149,7 +150,7 @@ export class SettingsComponent implements OnInit {
       next: () => {
         this.isSaving = false;
         this.modalService.alert(
-          'Profile Updated! ✅',
+          'Profile Updated',
           'Your profile name and avatar emoji have been saved successfully.'
         );
       },
@@ -178,14 +179,14 @@ export class SettingsComponent implements OnInit {
     this.tracker.updateHydrationSettings(settings).subscribe({
       next: () => {
         this.modalService.alert(
-          'Hydration Preferences Saved! 💧',
-          `Preferences saved to your account! Reminders will trigger every ${this.hydrationIntervalMinutes} minutes with sound alert ${this.hydrationSoundEnabled ? 'enabled 🔊' : 'muted 🔇'}.`
+          'Hydration Preferences Saved',
+          `Preferences saved to your account! Reminders will trigger every ${this.hydrationIntervalMinutes} minutes with sound alert ${this.hydrationSoundEnabled ? 'enabled' : 'muted'}.`
         );
       },
       error: (err) => {
         console.warn('Hydration sync warning:', err);
         this.modalService.alert(
-          'Saved Locally 💧',
+          'Saved Locally',
           `Preferences saved locally in your browser. Reminders will trigger every ${this.hydrationIntervalMinutes} minutes.`
         );
       }

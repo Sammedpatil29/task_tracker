@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, PluginListenerHandle } from '@capacitor/core';
 import { AdMob, RewardAdPluginEvents } from '@capacitor-community/admob';
 import { BehaviorSubject } from 'rxjs';
 
 export interface AdRewardResult {
   success: boolean;
   rewarded: boolean;
+  dismissed?: boolean;
   type?: string;
   amount?: number;
   message?: string;
@@ -76,6 +77,23 @@ export class AdmobService {
 
     this.isAdLoadingSubject.next(true);
 
+    let dismissedHandle: PluginListenerHandle | null = null;
+    let failedHandle: PluginListenerHandle | null = null;
+    let dismissTimer: any = null;
+
+    const cleanup = async () => {
+      if (dismissTimer) {
+        clearTimeout(dismissTimer);
+        dismissTimer = null;
+      }
+      await Promise.allSettled([
+        dismissedHandle ? dismissedHandle.remove() : Promise.resolve(),
+        failedHandle ? failedHandle.remove() : Promise.resolve()
+      ]);
+      dismissedHandle = null;
+      failedHandle = null;
+    };
+
     try {
       if (!this.isInitialized) {
         await this.initNativeAdMob();
@@ -87,18 +105,60 @@ export class AdmobService {
         isTesting: false
       });
 
-      const rewardItem = await AdMob.showRewardVideoAd();
-      console.log('🎁 [AdMob] User successfully completed reward ad:', rewardItem);
+      const result = await new Promise<AdRewardResult>(async (resolve) => {
+        let settled = false;
 
-      this.isAdLoadingSubject.next(false);
-      return {
-        success: true,
-        rewarded: true,
-        type: rewardItem?.type || 'DailyAccess',
-        amount: rewardItem?.amount || 1
-      };
+        const finish = (res: AdRewardResult) => {
+          if (settled) return;
+          settled = true;
+          this.isAdLoadingSubject.next(false);
+          cleanup();
+          resolve(res);
+        };
+
+        try {
+          dismissedHandle = await AdMob.addListener(RewardAdPluginEvents.Dismissed, () => {
+            // Delay briefly so a concurrent Rewarded resolution is not pre-empted
+            dismissTimer = setTimeout(() => {
+              finish({
+                success: false,
+                rewarded: false,
+                dismissed: true,
+                message: 'Ad closed before reward was earned'
+              });
+            }, 250);
+          });
+
+          failedHandle = await AdMob.addListener(RewardAdPluginEvents.FailedToShow, (error: any) => {
+            finish({
+              success: false,
+              rewarded: false,
+              message: error?.message || 'Failed to display native ad'
+            });
+          });
+
+          const rewardItem = await AdMob.showRewardVideoAd();
+          console.log('🎁 [AdMob] User successfully completed reward ad:', rewardItem);
+          finish({
+            success: true,
+            rewarded: true,
+            type: rewardItem?.type || 'DailyAccess',
+            amount: rewardItem?.amount || 1
+          });
+        } catch (showError: any) {
+          console.error('❌ [AdMob] Native reward ad failed or dismissed:', showError);
+          finish({
+            success: false,
+            rewarded: false,
+            message: showError?.message || 'Failed to display native ad'
+          });
+        }
+      });
+
+      return result;
     } catch (error: any) {
       console.error('❌ [AdMob] Native reward ad failed or dismissed:', error);
+      await cleanup();
       this.isAdLoadingSubject.next(false);
 
       // Graceful fallback for test devices without Google Play Services or network issues

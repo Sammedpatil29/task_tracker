@@ -2140,8 +2140,210 @@
   }
 
   .analytics-page {
-    padding: 15px;
+    padding: 14px;
     padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
   }
+
+  /* Horizontal snap slider for top KPI cards on mobile */
+  .kpi-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 10px !important;
+    margin-bottom: 18px !important;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .kpi-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kpi-card {
+    flex: 0 0 80% !important;
+    max-width: 290px;
+    scroll-snap-align: start;
+    padding: 14px 16px !important;
+    gap: 12px !important;
+    border-radius: 14px !important;
+  }
+
+  .kpi-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .kpi-val-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .kpi-value {
+    font-size: 22px;
+  }
+
+  /* Horizontal snap slider for top metric cards in Productivity & Diet tabs */
+  .diet-analytics-metrics {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 10px !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .diet-analytics-metrics::-webkit-scrollbar {
+    display: none;
+  }
+
+  .diet-metric-box {
+    flex: 0 0 74% !important;
+    max-width: 250px;
+    scroll-snap-align: start;
+    padding: 12px 14px !important;
+  }
+
+  .d-metric-val {
+    font-size: 18px;
+  }
+
+  /* Prevent card/grid overflow on narrow phones */
+  .analytics-card,
+  .heatmap-card {
+    padding: 16px !important;
+    border-radius: 14px !important;
+  }
+
+  .heatmap-grid {
+    gap: 5px !important;
+  }
+
+  .heatmap-cell {
+    border-radius: 4px;
+  }
+
+  .card-header-row,
+  .prod-compare-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .card-header-row h3,
+  .prod-compare-title-group h3 {
+    font-size: 15.5px;
+  }
+
+  .charts-row {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .habits-stat-grid,
+  .milestones-grid,
+  .insights-row,
+  .habit-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .habit-stat-header,
+  .habit-card-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .diet-header-right-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+
+.title-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-icon-gap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.macro-dot-inline {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-protein { background: #10b981; }
+.dot-carbs { background: #3b82f6; }
+.dot-fat { background: #f43f5e; }
+
+.icon-amber { color: #f59e0b; }
+.icon-emerald { color: #10b981; }
+.icon-sky { color: #38bdf8; }
+
+.tab-icon,
+.habit-emoji-badge,
+.habit-emoji,
+.milestone-badge-icon,
+.empty-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-icon-wrap ion-icon {
+  font-size: 22px;
+}
+
+.milestone-badge-icon ion-icon {
+  font-size: 24px;
+}
+
+.empty-tab-icon ion-icon {
+  font-size: 40px;
+  color: var(--accent-primary);
+}
+
+/* ========================================================
+   CONSISTENCY MATRIX DETAILS BUTTON
+   ======================================================== */
+.heatmap-card-header {
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-heatmap-details {
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-heatmap-details:hover {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: #10b981;
+  color: #10b981;
 }
 

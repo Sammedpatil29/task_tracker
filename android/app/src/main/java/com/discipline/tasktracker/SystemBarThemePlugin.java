@@ -7,6 +7,7 @@ import android.os.Build;
 import android.view.Window;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -37,14 +38,18 @@ public class SystemBarThemePlugin extends Plugin {
 
         Activity activity = getActivity();
         if (activity == null) {
-            call.resolve();
+            JSObject ret = new JSObject();
+            ret.put("handlesInsets", true);
+            call.resolve(ret);
             return;
         }
 
         final int finalColor = parsedColor;
         activity.runOnUiThread(() -> {
             applyBarTheme(activity, finalColor, isDark);
-            call.resolve();
+            JSObject ret = new JSObject();
+            ret.put("handlesInsets", true);
+            call.resolve(ret);
         });
     }
 

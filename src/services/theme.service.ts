@@ -5,7 +5,7 @@ import { Capacitor, SystemBars, SystemBarsStyle, registerPlugin } from '@capacit
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 interface SystemBarThemePlugin {
-  setTheme(options: { color: string; isDark: boolean }): Promise<void>;
+  setTheme(options: { color: string; isDark: boolean }): Promise<{ handlesInsets?: boolean } | void>;
 }
 
 const SystemBarTheme = registerPlugin<SystemBarThemePlugin>('SystemBarTheme');
@@ -92,7 +92,17 @@ export class ThemeService {
     }
 
     if (Capacitor.isPluginAvailable('SystemBarTheme')) {
-      SystemBarTheme.setTheme({ color, isDark }).catch(() => {});
+      SystemBarTheme.setTheme({ color, isDark })
+        .then(res => {
+          if (res && res.handlesInsets) {
+            // Native MainActivity pads DecorView with exact system bar insets; zero CSS insets to prevent double gaps.
+            document.documentElement.style.setProperty('--safe-area-inset-top', '0px');
+            document.documentElement.style.setProperty('--safe-area-inset-bottom', '0px');
+            document.documentElement.style.setProperty('--app-safe-top', '0px');
+            document.documentElement.style.setProperty('--app-safe-bottom', '0px');
+          }
+        })
+        .catch(() => {});
       return;
     }
 
